@@ -1,0 +1,2925 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periuk Noob — Panduan Lauk Harian untuk Pemula</title>
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --bg-accent: #f1ebe2;
+      --surface: #ffffff;
+      --surface-soft: #f6f1ea;
+      --border: #e5ddd2;
+      --border-strong: #d6c9b8;
+      --ink: #1c1917;
+      --muted: #645d56;
+      --brand: #d95d16;
+      --brand-hover: #b84a0d;
+      --brand-soft: #fff2e8;
+      --brand-ink: #ffffff;
+      --dark: #1f1a17;
+      --herb: #15803d;
+      --herb-soft: #ecfdf3;
+      --heat-low: #1d4ed8;
+      --heat-low-bg: #eff6ff;
+      --heat-med: #b45309;
+      --heat-med-bg: #fffbeb;
+      --heat-high: #b91c1c;
+      --heat-high-bg: #fef2f2;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 16px rgba(28, 25, 23, 0.05), 0 1px 3px rgba(28, 25, 23, 0.04);
+      --shadow-hover: 0 14px 28px rgba(28, 25, 23, 0.10), 0 4px 10px rgba(217, 93, 22, 0.08);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(217, 93, 22, 0.06), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(21, 128, 61, 0.05), transparent 40%),
+        var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ea6a1f 0%, #b84a0d 100%);
+      color: var(--brand-ink);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(217, 93, 22, 0.28);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+    }
+
+    .built-by {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid rgba(217, 93, 22, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.08);
+    }
+
+    .nav-tab:focus-visible,
+    .btn:focus-visible,
+    .pill:focus-visible,
+    .search-input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-5) var(--space-8);
+      flex: 1;
+    }
+
+    /* Intro Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #29211d 0%, #3d2a20 55%, #6b3416 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: var(--space-8) var(--space-6);
+      margin-bottom: var(--space-6);
+      box-shadow: 0 12px 30px rgba(41, 33, 29, 0.16);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 168, 102, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h2 {
+      position: relative;
+      margin: 0 0 var(--space-2);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero p {
+      position: relative;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 66ch;
+      font-size: 15px;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      padding: 13px 16px 13px 44px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px rgba(217, 93, 22, 0.10);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .pill {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+      box-shadow: 0 4px 10px rgba(217, 93, 22, 0.25);
+    }
+
+    /* Recipe Grid */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: var(--space-5);
+    }
+
+    .recipe-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      overflow: hidden;
+    }
+
+    .recipe-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ea6a1f, #f59e0b);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .recipe-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-cat {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .badge-level {
+      background: var(--herb-soft);
+      color: var(--herb);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 750;
+      line-height: 1.3;
+      color: var(--dark);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--surface-soft);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-8) var(--space-5);
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 var(--space-2);
+      font-size: 18px;
+    }
+
+    .empty-state p {
+      margin: 0 0 var(--space-4);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      box-shadow: 0 2px 8px rgba(217, 93, 22, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 13px;
+    }
+
+    /* Recipe Detail View */
+    .detail-back {
+      margin-bottom: var(--space-4);
+    }
+
+    .detail-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--brand);
+    }
+
+    .detail-header h2 {
+      margin: var(--space-3) 0 var(--space-2);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+    }
+
+    .detail-header p {
+      margin: 0 0 var(--space-4);
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 70ch;
+    }
+
+    .detail-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .stat-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 860px) {
+      .detail-layout {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+      .detail-layout > .panel:first-child {
+        position: sticky;
+        top: 86px;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin: 0 0 var(--space-3);
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .panel-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 var(--space-4);
+    }
+
+    /* Ingredient Checklist */
+    .ing-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .ing-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ing-item:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .ing-item.checked {
+      background: var(--herb-soft);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    .ing-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--herb);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .ing-text {
+      font-size: 14px;
+    }
+
+    .ing-item.checked .ing-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .ing-hint {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Steps */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4) var(--space-5);
+      background: var(--bg);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .step-card.timer-done {
+      border-color: var(--herb);
+      border-left-color: var(--herb);
+      background: var(--herb-soft);
+    }
+
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    .step-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .heat-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .heat-low { background: var(--heat-low-bg); color: var(--heat-low); }
+    .heat-med { background: var(--heat-med-bg); color: var(--heat-med); }
+    .heat-high { background: var(--heat-high-bg); color: var(--heat-high); }
+
+    .step-text {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .step-cue {
+      margin: var(--space-2) 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .timer-bar {
+      margin-top: var(--space-3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--dark);
+    }
+
+    /* Beginner Tip Box */
+    .tip-box {
+      margin-top: var(--space-5);
+      background: linear-gradient(135deg, #fff6ee 0%, #fffaf5 100%);
+      border: 1px solid #f2cfb4;
+      border-radius: var(--radius-sm);
+      padding: var(--space-4) var(--space-5);
+    }
+
+    .tip-box h4 {
+      margin: 0 0 var(--space-1);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .tip-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* Serving Selector */
+    .serving-bar {
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .serving-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .serving-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .serving-note {
+      margin-bottom: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      background: var(--heat-low-bg);
+      border: 1px solid #bfdbfe;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .serving-note strong {
+      color: var(--heat-low);
+    }
+
+    /* Glossary View */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .glossary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--brand);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .glossary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .glossary-card h3 {
+      margin: 0 0 var(--space-2);
+      font-size: 17px;
+      font-weight: 750;
+      color: var(--brand);
+    }
+
+    .glossary-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.7);
+      padding: var(--space-4) var(--space-5);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .site-footer strong {
+      color: var(--ink);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🍳</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Periuk Noob</h1>
+            <span class="built-by">Built by Irham</span>
+          </div>
+          <p class="brand-sub">Panduan Lauk Harian untuk Pemula</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Navigasi Utama">
+        <button type="button" class="nav-tab active" data-tab="recipes">Resepi Harian</button>
+        <button type="button" class="nav-tab" data-tab="glossary">Kamus Asas Dapur</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: RECIPES LIST -->
+    <section id="view-recipes">
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Cari nama lauk atau bahan yang ada di dapur... (cth: telur, ayam, kicap)"
+            aria-label="Cari resepi atau bahan"
+          >
+        </div>
+        <div class="filter-pills" id="category-pills" role="group" aria-label="Tapis mengikut kategori">
+          <button type="button" class="pill active" data-cat="Semua">Semua</button>
+          <button type="button" class="pill" data-cat="Ayam">Ayam</button>
+          <button type="button" class="pill" data-cat="Telur">Telur</button>
+          <button type="button" class="pill" data-cat="Ikan">Ikan</button>
+          <button type="button" class="pill" data-cat="Daging">Daging</button>
+          <button type="button" class="pill" data-cat="Makanan Laut">Makanan Laut</button>
+          <button type="button" class="pill" data-cat="Sayur">Sayur</button>
+          <button type="button" class="pill" data-cat="Nasi">Nasi</button>
+          <button type="button" class="pill" data-cat="Mi & Bihun">Mi & Bihun</button>
+        </div>
+      </div>
+
+      <div id="recipe-grid" class="recipe-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <h3>Tiada lauk yang sepadan</h3>
+        <p>Cuba cari bahan asas lain seperti "telur", "ayam", "kicap" atau pilih kategori "Semua".</p>
+        <button type="button" class="btn btn-secondary" id="reset-filter-btn">Reset Carian</button>
+      </div>
+    </section>
+
+    <!-- RECIPE DETAIL VIEW -->
+    <section id="view-detail" class="hidden" aria-live="polite"></section>
+
+    <!-- TAB 2: GLOSSARY -->
+    <section id="view-glossary" class="hidden">
+      <div class="hero">
+        <h2>Kamus Asas Dapur</h2>
+        <p>Istilah memasak yang selalu buat pemula keliru, diterangkan dalam bahasa yang paling mudah difahami.</p>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Periuk Noob</strong> · Panduan Lauk Harian untuk Pemula · Built by Irham
+  </footer>
+
+  <script>
+    const RECIPES = [
+      {
+        id: 'telur-dadar-rangup',
+        name: 'Telur Dadar Rangup',
+        category: 'Telur',
+        level: 'Sangat Mudah',
+        time: '10 minit',
+        servings: '1–2 orang',
+        desc: 'Lauk paling cepat dan sedap dimakan dengan nasi panas dan kicap. Sesuai untuk mula belajar guna kuali.',
+        ingredients: [
+          { text: '2 biji telur ayam', hint: 'Pecahkan dalam mangkuk kecil dahulu.' },
+          { text: '1/2 biji bawang merah', hint: 'Hiris nipis-nipis.' },
+          { text: '1/4 sudu kecil garam', hint: 'Sedikit sahaja supaya tidak masin.' },
+          { text: '3 sudu besar minyak masak', hint: 'Minyak lebih sedikit buat tepi telur jadi rangup.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Masukkan telur, bawang merah hiris, dan garam ke dalam mangkuk. Pukul dengan garpu hingga berbuih sedikit.',
+            cue: 'Tanda siap: Kuning dan putih telur sudah bercampur sekata.'
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak masak dalam kuali. Tunggu sehingga minyak betul-betul panas sebelum tuang telur.',
+            cue: 'Tip uji minyak: Titiskan sedikit telur; jika terus berbuih dan naik, minyak sudah sedia.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Tuang telur perlahan-lahan ke tengah kuali. Biarkan masak tanpa dikacau sehingga bahagian tepi kekuningan dan rangup.',
+            cue: 'Tanda siap diterbalikkan: Bahagian bawah sudah perang keemasan.',
+            timerSec: 120
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Terbalikkan telur menggunakan sudip. Masak bahagian sebelah lagi sehingga masak sekata, kemudian angkat dan toskan minyak.',
+            cue: 'Siap dihidang bersama nasi panas!',
+            timerSec: 60
+          }
+        ],
+        tip: 'Jangan tuang telur semasa minyak masih sejuk, nanti telur akan serap terlalu banyak minyak dan melekat pada kuali.'
+      },
+      {
+        id: 'ayam-masak-kicap',
+        name: 'Ayam Masak Kicap Ringkas',
+        category: 'Ayam',
+        level: 'Sangat Mudah',
+        time: '25 minit',
+        servings: '2–3 orang',
+        desc: 'Lauk kegemaran ramai yang susah nak gagal. Hanya guna bahan asas seperti bawang, kicap manis, dan ayam.',
+        ingredients: [
+          { text: '4–5 ketul ayam', hint: 'Basuh bersih, gaul dengan sedikit garam dan serbuk kunyit.' },
+          { text: '1 biji bawang besar', hint: 'Hiris bulat atau nipis.' },
+          { text: '2 ulas bawang putih', hint: 'Ketuk dengan pisau dan cincang kasar.' },
+          { text: '4 sudu besar kicap manis', hint: 'Boleh tambah jika suka lebih gelap dan manis.' },
+          { text: '1/2 cawan air biasa', hint: 'Untuk buat kuah supaya tidak terlalu kering.' },
+          { text: 'Minyak masak secukupnya', hint: 'Untuk menggoreng ayam dan menumis.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak dan goreng ayam yang telah digaul garam kunyit sehingga separuh masak atau keperangan. Angkat dan ketepikan.',
+            cue: 'Tanda siap: Warna luar ayam kekuningan dan tidak lagi merah.',
+            timerSec: 420
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Keluarkan lebihan minyak, tinggalkan anggaran 2 sudu besar sahaja. Tumis bawang putih dan separuh bawang besar hingga layu dan naik bau.',
+            cue: 'Tanda siap: Bawang menjadi lembut dan berbau wangi.',
+            timerSec: 90
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan kicap manis dan air. Kacau perlahan sehingga kuah mula mendidih kecil.',
+            cue: 'Elakkan api besar supaya kicap tidak hangit.'
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan ayam goreng dan baki hirisan bawang besar. Gaul rata dan biarkan mereneh supaya kuah meresap ke dalam ayam.',
+            cue: 'Tanda siap: Kuah sedikit pekat dan bawang layu.',
+            timerSec: 240
+          }
+        ],
+        tip: 'Kicap manis sudah ada rasa masin dan manis, jadi rasa kuah dahulu sebelum tambah garam tambahan.'
+      },
+      {
+        id: 'ayam-goreng-kunyit',
+        name: 'Ayam Goreng Kunyit',
+        category: 'Ayam',
+        level: 'Sangat Mudah',
+        time: '20 minit',
+        servings: '2 orang',
+        desc: 'Lauk harian paling popular. Potong ayam kecil-kecil supaya cepat masak di bahagian dalam.',
+        ingredients: [
+          { text: '250g isi ayam', hint: 'Potong dadu kecil supaya cepat masak.' },
+          { text: '1 sudu kecil serbuk kunyit', hint: 'Untuk warna kuning dan aroma.' },
+          { text: '1/2 sudu kecil garam', hint: 'Gaul rata bersama ayam dan kunyit.' },
+          { text: '1 biji bawang besar', hint: 'Hiris tebal sedikit.' },
+          { text: '1/2 batang lobak merah atau kacang panjang', hint: 'Potong kecil (pilihan).' },
+          { text: '4 sudu besar minyak masak', hint: 'Untuk menggoreng.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Gaul potongan isi ayam dengan serbuk kunyit dan garam sehingga semua bahagian ayam bersalut warna kuning.',
+            cue: 'Biarkan 5 minit jika sempat, atau terus goreng pun boleh.'
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak dalam kuali. Masukkan ayam dan goreng sambil sekali-sekala dikacau supaya tidak melekat.',
+            cue: 'Tanda masak: Isi ayam bertukar putih di dalam dan sedikit garing di luar.',
+            timerSec: 360
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan bawang besar dan sayur (kacang panjang / lobak). Kacau rata sehingga bawang sedikit layu, kemudian tutup api.',
+            cue: 'Jangan masak sayur terlalu lama supaya masih rangup.',
+            timerSec: 120
+          }
+        ],
+        tip: 'Potong ayam saiz lebih kurang sama besar (sebesar ibu jari) supaya semua ketulan masak serentak dan tidak mentah di tengah.'
+      },
+      {
+        id: 'sayur-sawi-bawang-putih',
+        name: 'Sayur Sawi Goreng Bawang Putih',
+        category: 'Sayur',
+        level: 'Sangat Mudah',
+        time: '10 minit',
+        servings: '2 orang',
+        desc: 'Sayur hijau yang ringkas, segar, dan tidak pahit. Hanya perlukan 4 bahan asas.',
+        ingredients: [
+          { text: '1 ikat sayur sawi', hint: 'Basuh bersih, asingkan batang dan daun, potong 2 inci.' },
+          { text: '3 ulas bawang putih', hint: 'Ketuk dan cincang kasar.' },
+          { text: '1 sudu besar sos tiram', hint: 'Memberi rasa sedap tanpa perlu banyak perasa.' },
+          { text: '1/4 cawan air & 2 sudu besar minyak', hint: 'Air sedikit untuk lembutkan batang sawi.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak, tumis bawang putih cincang hingga kekuningan dan wangi.',
+            cue: 'Perhatikan bawang putih kerana ia cepat hangit.',
+            timerSec: 45
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan bahagian batang sawi dahulu bersama sos tiram dan sedikit air. Kacau selama 1 minit.',
+            cue: 'Batang sawi lebih keras, jadi perlu masuk awal.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan daun sawi. Gaul rata sehingga daun baru mula layu dan berwarna hijau terang. Terus tutup api.',
+            cue: 'Tanda siap: Daun layu tetapi masih hijau segar, tidak lembik.',
+            timerSec: 60
+          }
+        ],
+        tip: 'Sos tiram sudah masin, jadi biasanya tidak perlu tambah garam lagi. Rasa dahulu sebelum tutup api.'
+      },
+      {
+        id: 'sup-ayam-ringkas',
+        name: 'Sup Ayam Ringkas',
+        category: 'Ayam',
+        level: 'Mudah',
+        time: '30 minit',
+        servings: '3 orang',
+        desc: 'Sup panas yang menenangkan, sesuai waktu hujan atau bila nak makanan berkuah yang mudah.',
+        ingredients: [
+          { text: '5–6 ketul ayam', hint: 'Basuh bersih.' },
+          { text: '1 biji kentang', hint: 'Kupas kulit dan potong 4.' },
+          { text: '3 ulas bawang merah & 2 ulas bawang putih', hint: 'Hiris nipis.' },
+          { text: '1 inci halia', hint: 'Ketuk atau hiris nipis untuk hilangkan bau hanyir ayam.' },
+          { text: '1 pek sup bunjut (pilihan) & 3 cawan air', hint: 'Sup bunjut memudahkan pemula tanpa perlu beli rempah asing.' },
+          { text: '1 sudu kecil garam', hint: 'Tambah sedikit demi sedikit mengikut rasa.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 2 sudu besar minyak dalam periuk. Tumis bawang merah, bawang putih, dan halia sehingga wangi.',
+            cue: 'Tanda siap: Bawang layu dan bau halia mula naik.',
+            timerSec: 90
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan ayam dan kacau 2 minit supaya luar ayam bertukar warna. Kemudian tuang 3 cawan air dan masukkan sup bunjut.',
+            cue: 'Pastikan air menutupi semua ketulan ayam.',
+            timerSec: 120
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan potongan kentang. Biarkan mendidih dan reneh sehingga kentang empuk.',
+            cue: 'Uji kentang dengan garpu; jika mudah dicucuk, maknanya sudah empuk.',
+            timerSec: 900
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Perasakan dengan garam. Kacau, rasa kuah, dan tutup api apabila rasa sudah cukup.',
+            cue: 'Boleh tabur daun sup atau bawang goreng jika ada.'
+          }
+        ],
+        tip: 'Jika kuah terasa terlalu masin, tambah sedikit air panas dan didihkan semula selama 1 minit.'
+      },
+      {
+        id: 'ikan-goreng-kunyit',
+        name: 'Ikan Goreng Kunyit',
+        category: 'Ikan',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Asas menggoreng ikan supaya garing di luar, lembut di dalam, dan tidak hancur melekat di kuali.',
+        ingredients: [
+          { text: '2 ekor ikan kembung atau selar', hint: 'Sudah disiang dan dibasuh bersih. Kelar sedikit badannya.' },
+          { text: '1 sudu kecil serbuk kunyit', hint: 'Lumur rata di seluruh badan ikan.' },
+          { text: '1/2 sudu kecil garam', hint: 'Lumur bersama kunyit.' },
+          { text: 'Minyak masak secukupnya', hint: 'Cukup untuk menenggelamkan separuh badan ikan.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Lap ikan sedikit dengan tisu dapur supaya tidak terlalu basah, kemudian lumur garam dan serbuk kunyit rata-rata.',
+            cue: 'Ikan yang kering mengurangkan minyak meletup!'
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak hingga betul-betul panas. Masukkan ikan perlahan-lahan dari tepi kuali supaya minyak tidak terpercik.',
+            cue: 'Biarkan ikan masak tanpa diusik dahulu.',
+            timerSec: 240
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Apabila bahagian bawah sudah garing dan tidak melekat, terbalikkan ikan sekali sahaja. Goreng bahagian sebelah lagi hingga garing.',
+            cue: 'Tanda siap: Kulit ikan keperangan dan siripnya rangup.',
+            timerSec: 240
+          }
+        ],
+        tip: 'Rahsia ikan tak hancur: Jangan terbalikkan ikan berkali-kali. Tunggu sebelah garing dahulu, baru terbalikkan sekali.'
+      },
+      {
+        id: 'sambal-telur',
+        name: 'Sambal Telur Ringkas',
+        category: 'Telur',
+        level: 'Mudah',
+        time: '20 minit',
+        servings: '2 orang',
+        desc: 'Sambal mudah menggunakan cili boh atau cili kisar siap beli, sangat sedap dengan nasi lemak atau nasi putih.',
+        ingredients: [
+          { text: '3 biji telur', hint: 'Boleh goreng mata atau rebus dan kupas kulit.' },
+          { text: '3 sudu besar cili kisar / cili boh', hint: 'Guna yang siap dikisar untuk jimat masa.' },
+          { text: '1 biji bawang besar & 2 ulas bawang putih', hint: 'Hiris nipis.' },
+          { text: '1 sudu besar gula & 1/2 sudu kecil garam', hint: 'Gula seimbangkan rasa pedas cili.' },
+          { text: '1 sudu kecil air asam jawa (pilihan)', hint: 'Beri sedikit rasa masam manis.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Goreng telur mata (atau rebus telur) dahulu, angkat dan ketepikan.',
+            cue: 'Jika goreng telur mata, buat kuning telur masak mengikut kesukaan.'
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Dalam kuali dengan 3 sudu besar minyak, tumis bawang putih dan separuh bawang besar hingga layu. Masukkan cili kisar.',
+            cue: 'Guna api kecil supaya cili masak sekata dan tidak hangus.'
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masak cili sambil kacau sekali-sekala sehingga "pecah minyak" (minyak merah naik ke permukaan).',
+            cue: 'Tanda siap: Warna cili jadi merah gelap dan bau pedas mentah hilang.',
+            timerSec: 360
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan garam, gula, air asam jawa, dan baki bawang besar. Kacau rata, kemudian masukkan telur dan gaul perlahan.',
+            cue: 'Tutup api apabila sambal sudah menyaluti telur.',
+            timerSec: 90
+          }
+        ],
+        tip: 'Kalau sambal terlalu pekat semasa menumis cili, tambah 2 sudu besar air dan teruskan masak hingga pecah minyak.'
+      },
+      {
+        id: 'nasi-goreng-ringkas',
+        name: 'Nasi Goreng Telur Ringkas',
+        category: 'Nasi',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Menu penyelamat bila ada nasi sejuk lebihan semalam. Tak perlu bahan rumit.',
+        ingredients: [
+          { text: '2 mangkuk nasi sejuk', hint: 'Nasi semalam lebih sedap kerana butirnya tidak melekat.' },
+          { text: '2 biji telur', hint: 'Pecahkan dalam mangkuk.' },
+          { text: '3 ulas bawang putih', hint: 'Cincang halus.' },
+          { text: '1 sudu besar kicap manis & 1/2 sudu kecil garam', hint: 'Untuk perasa.' },
+          { text: '3 sudu besar minyak masak', hint: 'Untuk menumis dan menggoreng.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak, tumis bawang putih sehingga naik bau dan kekuningan.',
+            cue: 'Jangan biarkan bawang putih bertukar hitam.',
+            timerSec: 45
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Tolak bawang ke tepi kuali, masukkan telur dan kacau hancur seperti telur hancur (scrambled egg).',
+            cue: 'Tanda siap: Telur hampir masak dan berketul kecil.',
+            timerSec: 60
+          },
+          {
+            heat: 'high',
+            heatLabel: 'Api Besar',
+            text: 'Masukkan nasi sejuk, garam, dan kicap manis. Kacau goreng dengan cepat supaya semua nasi bersalut dan tidak berketul.',
+            cue: 'Tanda siap: Nasi berasap panas dan butir nasi berderai elok.',
+            timerSec: 180
+          }
+        ],
+        tip: 'Leraikan ketulan nasi sejuk dengan tangan dahulu sebelum masuk ke dalam kuali supaya senang digaul.'
+      },
+      {
+        id: 'ayam-masak-paprik',
+        name: 'Ayam Masak Paprik Ringkas',
+        category: 'Ayam',
+        level: 'Mudah',
+        time: '25 minit',
+        servings: '2–3 orang',
+        desc: 'Lauk ala kedai tomyam yang wangi, manis-masam, dan sangat sedap dimakan dengan nasi putih panas.',
+        ingredients: [
+          { text: '250g isi ayam', hint: 'Potong dadu kecil.' },
+          { text: '2 ulas bawang putih & 1/2 biji bawang besar', hint: 'Ketuk bawang putih, hiris bawang besar.' },
+          { text: '2 sudu besar sos cili & 2 sudu besar sos tomato', hint: 'Asas kuah paprik.' },
+          { text: '1 sudu besar sos tiram & 1 sudu besar kicap manis', hint: 'Untuk rasa lebih sedap dan seimbang.' },
+          { text: '3 helai daun limau purut', hint: 'Koyak sedikit supaya bau wangi keluar.' },
+          { text: 'Sayur pilihan (lobak merah, kacang panjang, bunga kubis)', hint: 'Potong kecil.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 2 sudu besar minyak. Tumis bawang putih hingga wangi, kemudian masukkan isi ayam dan kacau hingga ayam bertukar warna putih.',
+            cue: 'Tanda siap: Isi ayam tidak lagi merah jambu.',
+            timerSec: 240
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan sos cili, sos tomato, sos tiram, kicap manis, dan 1/2 cawan air. Kacau rata hingga kuah mendidih perlahan.',
+            cue: 'Kecilkan api supaya sos tidak terpercik.'
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan sayur pilihan, bawang besar, dan daun limau purut. Gaul rata dan masak hingga sayur sedikit lembut dan kuah memekat.',
+            cue: 'Tanda siap: Bau wangi daun limau purut naik kuat dan kuah menyaluti ayam.',
+            timerSec: 180
+          }
+        ],
+        tip: 'Jika suka pedas, boleh ketuk 2–3 biji cili padi dan masukkan bersama bawang putih semasa menumis.'
+      },
+      {
+        id: 'ayam-masak-lemak',
+        name: 'Ayam Masak Lemak Cili Api Ringkas',
+        category: 'Ayam',
+        level: 'Mudah',
+        time: '30 minit',
+        servings: '3 orang',
+        desc: 'Kuah kuning berlemak yang mudah disediakan menggunakan santan kotak. Tak perlu menumis minyak!',
+        ingredients: [
+          { text: '5–6 ketul ayam', hint: 'Basuh bersih.' },
+          { text: '1 kotak kecil santan (200ml) + 1 cawan air', hint: 'Santan kotak paling senang untuk pemula.' },
+          { text: '1 batang serai', hint: 'Ketuk bahagian pangkalnya hingga pecah sedikit.' },
+          { text: '1 sudu kecil serbuk kunyit', hint: 'Untuk warna kuning cantik.' },
+          { text: '3–5 biji cili padi & 3 ulas bawang merah', hint: 'Tumbuk atau kisar kasar (kurangkan cili jika tak tahan pedas).' },
+          { text: '1 keping asam keping & garam secukup rasa', hint: 'Asam keping buat kuah tak muak.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan ayam, bahan tumbuk/kisar, serbuk kunyit, serai, dan 1/2 cawan air ke dalam periuk. Masak hingga ayam kecut sedikit.',
+            cue: 'Langkah ini buat rasa rempah meresap ke dalam ayam.',
+            timerSec: 300
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Tuang santan kotak, baki 1/2 cawan air, dan masukkan asam keping. Kacau perlahan-lahan selalu supaya santan tidak berketul.',
+            cue: 'Penting: Jangan guna api besar selepas masuk santan!',
+            timerSec: 600
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Perasakan dengan garam. Apabila kuah mendidih perlahan dan ayam masak sepenuhnya, tutup api.',
+            cue: 'Tanda siap: Kuah pekat sekata dan berbau harum serai.'
+          }
+        ],
+        tip: 'Kacau kuah secara berkala dengan api kecil supaya santan kekal licin dan tidak "pecah santan" (berketul).'
+      },
+      {
+        id: 'telur-masak-kicap',
+        name: 'Telur Masak Kicap',
+        category: 'Telur',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Menu jimat, cepat, dan confirm jadi. Sesuai sangat bila malas masak lauk berat.',
+        ingredients: [
+          { text: '3 biji telur ayam', hint: 'Goreng telur mata dahulu.' },
+          { text: '1 biji bawang besar & 2 ulas bawang putih', hint: 'Hiris nipis.' },
+          { text: '3 sudu besar kicap manis', hint: 'Boleh tambah sedikit kicap masin jika ada.' },
+          { text: '1/3 cawan air & 1 biji cili merah (pilihan)', hint: 'Hiris cili merah untuk warna dan rasa pedas manis.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Goreng telur mata satu per satu mengikut tahap masak kesukaan. Angkat dan ketepikan.',
+            cue: 'Simpan 2 sudu besar minyak dalam kuali untuk menumis.'
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Tumis bawang putih, bawang besar, dan cili merah hingga layu dan naik bau.',
+            cue: 'Tanda siap: Bawang menjadi lembut dan wangi.',
+            timerSec: 90
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Tuang kicap manis dan air. Biarkan mendidih sekejap, kemudian masukkan telur mata dan siram kuah di atas telur.',
+            cue: 'Tutup api selepas 1 minit supaya telur kekal lembut.',
+            timerSec: 60
+          }
+        ],
+        tip: 'Boleh perah sedikit jus limau kasturi sebelum dihidang untuk rasa yang lebih segar.'
+      },
+      {
+        id: 'sardin-tin-sambal',
+        name: 'Ikan Sardin Tin Masak Sambal',
+        category: 'Ikan',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2–3 orang',
+        desc: 'Lauk penyelamat hujung bulan atau bila kesuntukan masa. Hanya tumis bawang dan masukkan sardin tin.',
+        ingredients: [
+          { text: '1 tin kecil ikan sardin dalam sos tomato', hint: 'Asingkan ikan dan kuahnya jika mahu goreng ikan sekejap (pilihan).' },
+          { text: '1 biji bawang besar & 2 ulas bawang putih', hint: 'Hiris nipis.' },
+          { text: '2 sudu besar cili kisar (pilihan)', hint: 'Jika mahu lebih pedas, atau guna cili padi ketuk sahaja.' },
+          { text: '1 biji limau kasturi & sedikit garam', hint: 'Perahan limau hilangkan bau hanyir sardin.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 2 sudu besar minyak. Tumis bawang putih dan separuh bawang besar hingga wangi. Jika guna cili kisar, tumis hingga pecah minyak.',
+            cue: 'Tanda siap: Bahan tumis berbau harum dan tidak mentah.',
+            timerSec: 180
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan ikan sardin bersama sosnya dan 1/4 cawan air. Kacau perlahan-lahan supaya ikan sardin tidak hancur.',
+            cue: 'Biarkan kuah mendidih perlahan dan memekat.',
+            timerSec: 240
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan baki bawang besar, perah jus limau kasturi, dan tambah sedikit garam jika perlu. Tutup api.',
+            cue: 'Siap dihidang dengan nasi panas atau roti!'
+          }
+        ],
+        tip: 'Jangan kacau sardin terlalu kuat dengan sudip supaya ketulan ikan kekal cantik dan tidak hancur.'
+      },
+      {
+        id: 'ikan-bilis-kentang',
+        name: 'Ikan Bilis Goreng Kentang Kicap',
+        category: 'Ikan',
+        level: 'Sangat Mudah',
+        time: '20 minit',
+        servings: '2 orang',
+        desc: 'Lauk kering yang rangup dan tahan lama. Sangat sesuai dimakan dengan bubur nasi atau nasi putih.',
+        ingredients: [
+          { text: '1 genggam ikan bilis', hint: 'Basuh bersih dan toskan air hingga kering.' },
+          { text: '2 biji kentang', hint: 'Kupas kulit dan hiris nipis bulat atau wedges.' },
+          { text: '1 biji bawang besar & 3 biji cili padi', hint: 'Hiris bawang besar, belah cili padi.' },
+          { text: '2 sudu besar kicap manis', hint: 'Untuk rasa manis masin yang sekata.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak secukupnya. Goreng hirisan kentang sehingga keemasan dan lembut di dalam. Angkat dan toskan.',
+            cue: 'Tanda siap: Tepi kentang sedikit perang dan mudah dicucuk garpu.',
+            timerSec: 300
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Dalam minyak yang sama, goreng ikan bilis sehingga garing. Angkat dan toskan.',
+            cue: 'Tanda siap: Buih minyak berkurangan dan ikan bilis berbunyi ringan bila dikacau.',
+            timerSec: 180
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Tinggalkan 1 sudu besar minyak. Tumis bawang besar dan cili padi hingga layu. Tutup api, masukkan kicap manis, kentang, dan ikan bilis, lalu gaul rata.',
+            cue: 'Gaul selepas tutup api supaya ikan bilis kekal rangup!'
+          }
+        ],
+        tip: 'Pastikan ikan bilis betul-betul kering sebelum digoreng supaya cepat garing dan minyak tidak meletup.'
+      },
+      {
+        id: 'daging-goreng-kunyit',
+        name: 'Daging Goreng Kunyit',
+        category: 'Daging',
+        level: 'Mudah',
+        time: '30 minit',
+        servings: '2–3 orang',
+        desc: 'Lauk daging paling ringkas. Rahsianya ialah potong daging nipis-nipis dan rebus sekejap supaya lembut.',
+        ingredients: [
+          { text: '250g daging lembu', hint: 'Hiris nipis-nipis melintang urat daging supaya tidak liat.' },
+          { text: '1 sudu kecil serbuk kunyit & 1/2 sudu kecil garam', hint: 'Gaul bersama daging.' },
+          { text: '1 cawan air', hint: 'Untuk melembutkan daging sebelum menggoreng.' },
+          { text: '1 biji bawang besar & kacang panjang / lobak merah', hint: 'Potong kecil.' },
+          { text: '3 sudu besar minyak masak', hint: 'Dimasukkan selepas air daging kering.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan daging yang telah digaul garam kunyit bersama 1 cawan air ke dalam kuali. Masak hingga air hampir kering.',
+            cue: 'Langkah ini pastikan daging empuk dan tidak liat.',
+            timerSec: 720
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Setelah air kering, tuang 3 sudu besar minyak masak ke dalam kuali yang sama. Goreng daging hingga sedikit garing di bahagian tepi.',
+            cue: 'Tanda siap: Daging bertukar warna perang kekuningan dan berbau wangi.',
+            timerSec: 240
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan bawang besar dan sayur. Kacau goreng selama 2 minit hingga bawang layu, kemudian tutup api.',
+            cue: 'Siap dihidang bersama nasi panas dan sambal belacan!',
+            timerSec: 120
+          }
+        ],
+        tip: 'Kalau daging masih terasa liat semasa air hampir kering, tambah lagi 1/2 cawan air dan sambung masak sebelum masukkan minyak.'
+      },
+      {
+        id: 'daging-black-pepper',
+        name: 'Daging Masak Black Pepper Ringkas',
+        category: 'Daging',
+        level: 'Mudah',
+        time: '25 minit',
+        servings: '2–3 orang',
+        desc: 'Daging berkuah pekat berperisa lada hitam, sangat senang kerana guna sos lada hitam siap beli.',
+        ingredients: [
+          { text: '250g daging lembu', hint: 'Hiris nipis supaya cepat empuk.' },
+          { text: '3 sudu besar sos lada hitam (black pepper sauce)', hint: 'Guna sos botol siap beli untuk jimat masa.' },
+          { text: '1 sudu besar sos tiram & 1 sudu besar kicap manis', hint: 'Untuk rasa lebih seimbang.' },
+          { text: '2 ulas bawang putih, 1 inci halia & 1 biji bawang besar', hint: 'Hiris nipis.' },
+          { text: '1/2 cawan air', hint: 'Untuk kuah.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 2 sudu besar minyak. Tumis bawang putih dan halia hingga wangi.',
+            cue: 'Tanda siap: Bau harum halia dan bawang putih naik.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan hirisan daging dan kacau rata hingga daging bertukar warna. Tuang 1/2 cawan air dan biarkan mereneh hingga daging lembut.',
+            cue: 'Tutup kuali jika ada penutup supaya daging lebih cepat empuk.',
+            timerSec: 600
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan sos lada hitam, sos tiram, kicap manis, dan bawang besar. Kacau hingga kuah pekat dan bawang layu.',
+            cue: 'Tanda siap: Kuah berkilat dan menyaluti hirisan daging.',
+            timerSec: 180
+          }
+        ],
+        tip: 'Sos lada hitam dan sos tiram sudah ada rasa masin, jadi rasa dahulu sebelum tambah garam.'
+      },
+      {
+        id: 'udang-goreng-kunyit',
+        name: 'Udang Goreng Kunyit',
+        category: 'Makanan Laut',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Lauk makanan laut paling cepat masak. Udang hanya perlukan beberapa minit sahaja supaya kekal manis dan lembut.',
+        ingredients: [
+          { text: '250g udang sederhana', hint: 'Buang kepala/kotoran belakang dan basuh bersih.' },
+          { text: '1 sudu kecil serbuk kunyit & 1/2 sudu kecil garam', hint: 'Gaul rata dengan udang.' },
+          { text: '1 biji bawang besar & 1 biji cili merah', hint: 'Hiris bulat atau serong.' },
+          { text: '3 sudu besar minyak masak', hint: 'Untuk menggoreng.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Gaul udang yang sudah dibersihkan dengan serbuk kunyit dan garam hingga sekata.',
+            cue: 'Toskan air udang dahulu supaya minyak tidak meletup.'
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak. Masukkan udang dan goreng sambil dikacau. Udang sangat cepat masak!',
+            cue: 'Tanda masak: Udang bertukar warna merah jambu/oren dan melengkung bentuk huruf C.',
+            timerSec: 180
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan hirisan bawang besar dan cili merah. Kacau selama 1 minit hingga bawang layu, terus tutup api.',
+            cue: 'Jangan masak udang terlalu lama nanti isinya jadi keras seperti getah.',
+            timerSec: 60
+          }
+        ],
+        tip: 'Tanda udang masak sempurna ialah bentuknya melengkung seperti huruf "C". Jika sudah jadi bulat ketat seperti "O", maknanya terlalu lama dimasak.'
+      },
+      {
+        id: 'sotong-masak-kicap',
+        name: 'Sotong Masak Kicap Ringkas',
+        category: 'Makanan Laut',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Sotong yang lembut dalam kuah kicap manis beraroma bawang dan halia. Sangat cepat siap.',
+        ingredients: [
+          { text: '300g sotong', hint: 'Basuh bersih, buang dakwat & tulang plastik di dalam, potong bulat.' },
+          { text: '2 ulas bawang putih, 1 inci halia & 1 biji bawang besar', hint: 'Hiris nipis.' },
+          { text: '3 sudu besar kicap manis & 1 sudu besar sos tiram', hint: 'Untuk kuah pekat sedap.' },
+          { text: '2 sudu besar minyak masak', hint: 'Untuk menumis.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak. Tumis bawang putih dan halia hingga wangi dan kekuningan.',
+            cue: 'Halia membantu menghilangkan bau hanyir sotong.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan sotong dan kacau cepat. Sotong akan mengeluarkan airnya sendiri, jadi tidak perlu tambah air.',
+            cue: 'Tanda sotong mula masak: Warna bertukar putih pekat.',
+            timerSec: 120
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan kicap manis, sos tiram, dan hirisan bawang besar. Gaul rata selama 1–2 minit hingga bawang layu, kemudian terus tutup api.',
+            cue: 'Jangan masak sotong lebih dari 4–5 minit supaya kekal lembut.',
+            timerSec: 90
+          }
+        ],
+        tip: 'Sotong sama seperti udang—masak sekejap sahaja supaya tidak liat.'
+      },
+      {
+        id: 'kangkung-goreng-belacan',
+        name: 'Kangkung Goreng Belacan Ringkas',
+        category: 'Sayur',
+        level: 'Sangat Mudah',
+        time: '12 minit',
+        servings: '2 orang',
+        desc: 'Sayur paling popular di Malaysia. Bau harum belacan dan bawang putih membangkitkan selera.',
+        ingredients: [
+          { text: '1 ikat sayur kangkung', hint: 'Basuh bersih dan potong 2 inci.' },
+          { text: '3 ulas bawang putih & 3 ulas bawang merah', hint: 'Tumbuk kasar atau cincang.' },
+          { text: '1/2 inci belacan (atau 1 sudu kecil serbuk belacan)', hint: 'Tumbuk bersama bawang.' },
+          { text: '2–3 biji cili padi (pilihan) & 1 sudu besar sos tiram', hint: 'Tambah cili jika suka pedas.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 2 sudu besar minyak. Tumis bahan tumbuk (bawang, belacan, cili) sehingga wangi dan sedikit garing.',
+            cue: 'Tanda siap: Bau belacan naik harum.',
+            timerSec: 90
+          },
+          {
+            heat: 'high',
+            heatLabel: 'Api Besar',
+            text: 'Masukkan kangkung, sos tiram, dan 2 sudu besar air. Kacau cepat-cepat supaya kangkung layu sekata.',
+            cue: 'Guna api besar sekejap sahaja supaya kangkung kekal hijau dan rangup.',
+            timerSec: 90
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Rasa sedikit, tambah secubit garam jika perlu, dan terus tutup api.',
+            cue: 'Siap dihidang panas-panas!'
+          }
+        ],
+        tip: 'Kangkung cepat kecut apabila kena panas, jadi jangan terkejut jika nampak penuh kuali pada awalnya.'
+      },
+      {
+        id: 'kubis-goreng-kunyit',
+        name: 'Kubis Goreng Kunyit & Telur',
+        category: 'Sayur',
+        level: 'Sangat Mudah',
+        time: '12 minit',
+        servings: '2 orang',
+        desc: 'Sayur kubis rangup ala kedai nasi kandar yang sangat murah, senang, dan sedap.',
+        ingredients: [
+          { text: '1/4 biji kubis bulat', hint: 'Hiris nipis dan basuh bersih.' },
+          { text: '1 biji telur ayam', hint: 'Pecahkan terus dalam kuali nanti.' },
+          { text: '2 ulas bawang putih & 1/2 biji bawang merah', hint: 'Hiris nipis.' },
+          { text: '1/2 sudu kecil serbuk kunyit & 1/2 sudu kecil garam', hint: 'Untuk warna kuning cantik dan rasa.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 2 sudu besar minyak. Tumis bawang putih dan bawang merah hingga wangi.',
+            cue: 'Tanda siap: Bawang mula layu.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Pecahkan telur ke dalam kuali dan kacau hancur hingga hampir masak.',
+            cue: 'Tanda siap: Telur berketul kecil.',
+            timerSec: 45
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan kubis, serbuk kunyit, garam, dan 2 sudu besar air. Gaul rata sehingga kubis sedikit lembut tetapi masih rangup.',
+            cue: 'Tanda siap: Kubis berwarna kuning sekata dan wangi.',
+            timerSec: 120
+          }
+        ],
+        tip: 'Jangan masak kubis terlalu lama supaya rasa manis semula jadi kubis kekal rangup.'
+      },
+      {
+        id: 'bubur-nasi-ayam',
+        name: 'Bubur Nasi Ayam Ringkas',
+        category: 'Nasi',
+        level: 'Sangat Mudah',
+        time: '25 minit',
+        servings: '2 orang',
+        desc: 'Sangat sesuai bila kurang sihat atau mahu hidangan panas yang lembut dan mudah hadam. Guna nasi sejuk supaya cepat siap!',
+        ingredients: [
+          { text: '1 mangkuk nasi sejuk (atau 1/2 cawan beras)', hint: 'Guna nasi sejuk lebih cepat jadi bubur (15 minit sahaja).' },
+          { text: '4 cawan air', hint: 'Boleh tambah air panas jika bubur terlalu pekat.' },
+          { text: '150g isi ayam', hint: 'Potong dadu kecil.' },
+          { text: '1 inci halia & 1/2 kiub pati ayam (pilihan)', hint: 'Halia hiris nipis untuk bau wangi.' },
+          { text: 'Garam secukup rasa & sedikit minyak bijan / kicap', hint: 'Untuk hidangan.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan nasi sejuk, 4 cawan air, isi ayam, dan halia ke dalam periuk. Masak hingga mendidih.',
+            cue: 'Kacau sekali-sekala supaya nasi tidak melekat di dasar periuk.',
+            timerSec: 300
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Perlahankan api dan biarkan mereneh sambil dikacau sesekali sehingga butir nasi kembang dan pecah menjadi bubur yang lembut.',
+            cue: 'Tambah sedikit air panas jika nampak terlalu pekat.',
+            timerSec: 600
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan kiub pati ayam (jika guna) dan garam secukup rasa. Kacau sebati dan tutup api.',
+            cue: 'Sedap dihidang bersama telur masin, ikan bilis goreng, atau kicap!'
+          }
+        ],
+        tip: 'Menggunakan nasi sejuk lebihan semalam menjimatkan separuh masa memasak bubur berbanding menggunakan beras mentah.'
+      },
+      {
+        id: 'ikan-asam-rebus',
+        name: 'Ikan Kembung Masak Asam Rebus',
+        category: 'Ikan',
+        level: 'Sangat Mudah',
+        time: '20 minit',
+        servings: '2 orang',
+        desc: 'Lauk kampung makan tengah hari yang segar, masam-pedas, dan langsung tidak guna minyak. Hanya rebus semua bahan!',
+        ingredients: [
+          { text: '2 ekor ikan kembung', hint: 'Basuh bersih dan potong dua jika besar.' },
+          { text: '3 ulas bawang merah, 2 ulas bawang putih & 3 biji cili padi', hint: 'Tumbuk kasar atau hiris nipis.' },
+          { text: '1 batang serai', hint: 'Ketuk bahagian pangkalnya.' },
+          { text: '2 keping asam keping & 1/2 sudu kecil serbuk kunyit', hint: 'Asam keping beri rasa masam menyegarkan.' },
+          { text: '2 cawan air & 1/2 sudu kecil garam', hint: 'Untuk kuah.' },
+          { text: '1 tangkai daun kesum atau 3 biji bendi (pilihan)', hint: 'Buat bau lauk kampung lebih wangi.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan 2 cawan air, bahan tumbuk/hiris, serai, asam keping, dan serbuk kunyit ke dalam periuk. Masak hingga mendidih.',
+            cue: 'Tanda siap: Kuah mula menggelegak dan berbau harum serai.',
+            timerSec: 240
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan ikan kembung dan bendi/daun kesum (jika ada). Biarkan mereneh perlahan supaya ikan masak tanpa hancur.',
+            cue: 'Jangan kacau terlalu kuat supaya isi ikan kekal elok.',
+            timerSec: 360
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Perasakan dengan garam. Rasa kuah (sepatutnya masam-masin seimbang) dan tutup api.',
+            cue: 'Tanda ikan masak: Mata ikan bertukar putih dan isi mudah dicubit.'
+          }
+        ],
+        tip: 'Lauk ini paling sedap dimakan tengah hari bersama nasi putih panas, ulam, dan sambal belacan.'
+      },
+      {
+        id: 'ikan-masak-lemak-cili-api',
+        name: 'Ikan Kembung Masak Lemak Cili Api',
+        category: 'Ikan',
+        level: 'Mudah',
+        time: '25 minit',
+        servings: '2–3 orang',
+        desc: 'Lauk kampung klasik berkuah kuning pekat yang sangat membuka selera untuk makan tengah hari atau malam.',
+        ingredients: [
+          { text: '3 ekor ikan kembung atau selar', hint: 'Basuh bersih.' },
+          { text: '1 kotak kecil santan (200ml) + 1 cawan air', hint: 'Guna santan kotak untuk lebih mudah.' },
+          { text: '4 biji cili padi & 3 ulas bawang merah', hint: 'Kisar atau tumbuk kasar.' },
+          { text: '1 batang serai & 1 sudu kecil serbuk kunyit', hint: 'Ketuk serai.' },
+          { text: '1 keping asam keping & garam secukup rasa', hint: 'Elak kuah rasa terlalu muak.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan bahan kisar/tumbuk, serai, serbuk kunyit, asam keping, santan, dan 1 cawan air ke dalam periuk. Kacau perlahan hingga mula mendidih kecil.',
+            cue: 'Sentiasa kacau dengan api kecil supaya santan tidak berketul.',
+            timerSec: 300
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan ikan kembung satu per satu. Teruskan mereneh perlahan sambil sesekali siram kuah ke atas ikan.',
+            cue: 'Tanda siap: Ikan masak sekata dan kuah sedikit memekat.',
+            timerSec: 360
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan garam secukup rasa, kacau perlahan, dan tutup api.',
+            cue: 'Boleh tambah 1 biji tomato belah 4 di akhir masakan jika suka.'
+          }
+        ],
+        tip: 'Guna api kecil sepanjang masa selepas santan dimasukkan supaya kuah kekal cantik dan tidak pecah minyak.'
+      },
+      {
+        id: 'ayam-masak-merah-kampung',
+        name: 'Ayam Masak Merah Kampung Ringkas',
+        category: 'Ayam',
+        level: 'Mudah',
+        time: '30 minit',
+        servings: '3 orang',
+        desc: 'Lauk kampung kegemaran makan malam yang manis, pedas manja, dan pekat berkilat.',
+        ingredients: [
+          { text: '5–6 ketul ayam', hint: 'Gaul dengan sedikit garam dan serbuk kunyit.' },
+          { text: '3 sudu besar cili kisar & 3 sudu besar sos tomato', hint: 'Asas kuah merah.' },
+          { text: '1 biji bawang besar & 3 ulas bawang putih', hint: 'Hiris nipis (separuh bawang besar simpan untuk akhir).' },
+          { text: '1 batang serai', hint: 'Ketuk bahagian pangkal.' },
+          { text: '1 sudu besar gula, 1/2 sudu kecil garam & 1/2 cawan air', hint: 'Seimbangkan rasa pedas dan manis.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Goreng ayam separuh masak hingga keperangan. Angkat dan ketepikan.',
+            cue: 'Tanda siap: Bahagian luar ayam sudah kekuningan.',
+            timerSec: 420
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Tinggalkan 3 sudu besar minyak. Tumis bawang putih, separuh bawang besar, dan serai hingga wangi. Masukkan cili kisar dan masak hingga pecah minyak.',
+            cue: 'Tanda siap: Minyak merah timbul di permukaan cili.',
+            timerSec: 360
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan sos tomato, 1/2 cawan air, gula, dan garam. Kacau rata, kemudian masukkan ayam goreng dan baki bawang besar. Reneh hingga kuah pekat.',
+            cue: 'Tanda siap: Kuah merah pekat menyaluti semua ketulan ayam.',
+            timerSec: 240
+          }
+        ],
+        tip: 'Jangan goreng ayam terlalu garing pada langkah pertama supaya isi ayam kekal lembut apabila dimasak dalam kuah merah.'
+      },
+      {
+        id: 'daging-masak-lemak-kentang',
+        name: 'Daging Masak Lemak Cili Api & Kentang',
+        category: 'Daging',
+        level: 'Mudah',
+        time: '35 minit',
+        servings: '3 orang',
+        desc: 'Lauk kampung makan tengah hari yang kaya rasa. Potong daging nipis supaya cepat empuk.',
+        ingredients: [
+          { text: '300g daging lembu', hint: 'Hiris nipis melintang urat.' },
+          { text: '1 biji kentang', hint: 'Kupas kulit dan potong 4.' },
+          { text: '1 kotak kecil santan (200ml) + 1 cawan air', hint: 'Untuk kuah lemak.' },
+          { text: '4 biji cili padi, 3 ulas bawang merah & 1 inci kunyit hidup (atau 1 sudu kecil serbuk kunyit)', hint: 'Tumbuk atau kisar kasar.' },
+          { text: '1 batang serai & 1 keping asam keping', hint: 'Ketuk serai.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan daging, bahan kisar, serai, dan 1 cawan air ke dalam periuk. Masak hingga daging lembut dan air tinggal separuh.',
+            cue: 'Langkah ini pastikan daging empuk sebelum masuk santan.',
+            timerSec: 720
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan kentang, santan kotak, dan asam keping. Kacau perlahan selalu dengan api kecil sehingga kentang empuk.',
+            cue: 'Uji kentang dengan garpu; jika mudah dicucuk maknanya sudah siap.',
+            timerSec: 600
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Perasakan dengan garam secukup rasa. Kacau sebati dan tutup api.',
+            cue: 'Siap dihidang bersama nasi putih dan ikan masin atau telur dadar!'
+          }
+        ],
+        tip: 'Jika kuah terlalu pekat semasa mereneh kentang, tambah 1/2 cawan air biasa.'
+      },
+      {
+        id: 'udang-lemak-nenas',
+        name: 'Udang Masak Lemak Nenas',
+        category: 'Makanan Laut',
+        level: 'Mudah',
+        time: '20 minit',
+        servings: '2–3 orang',
+        desc: 'Gabungan rasa lemak santan, manis udang, dan masam manis nenas—lauk kampung tengah hari yang sangat menyelerakan.',
+        ingredients: [
+          { text: '250g udang sederhana', hint: 'Basuh bersih dan buang kotoran belakang.' },
+          { text: '1 cawan potongan nenas', hint: 'Boleh guna nenas segar atau nenas tin (toskan airnya).' },
+          { text: '1 kotak kecil santan (200ml) + 1/2 cawan air', hint: 'Untuk kuah.' },
+          { text: '3 ulas bawang merah, 3 biji cili padi & 1/2 sudu kecil serbuk kunyit', hint: 'Tumbuk atau kisar kasar.' },
+          { text: '1 batang serai & 1/2 sudu kecil garam', hint: 'Ketuk serai.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan bahan kisar, serai, nenas, santan, dan 1/2 cawan air ke dalam periuk. Masak dengan api kecil sambil dikacau hingga mendidih perlahan.',
+            cue: 'Nenas masak dahulu supaya rasa masam manisnya keluar ke dalam kuah.',
+            timerSec: 300
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan udang dan garam. Kacau perlahan sehingga udang bertukar warna merah jambu dan melengkung, kemudian terus tutup api.',
+            cue: 'Tanda siap: Udang masak dalam 3 minit sahaja, jangan masak terlalu lama.',
+            timerSec: 180
+          }
+        ],
+        tip: 'Tidak perlu tambah asam keping kerana nenas sudah memberikan rasa masam manis semula jadi.'
+      },
+      {
+        id: 'sambal-tumis-udang',
+        name: 'Sambal Tumis Udang & Petai',
+        category: 'Makanan Laut',
+        level: 'Mudah',
+        time: '20 minit',
+        servings: '2–3 orang',
+        desc: 'Lauk kampung paling laku waktu makan tengah hari dan malam. Petai adalah pilihan mengikut selera.',
+        ingredients: [
+          { text: '250g udang', hint: 'Basuh bersih.' },
+          { text: '4 sudu besar cili kisar', hint: 'Guna cili kisar siap beli.' },
+          { text: '1 biji bawang besar & 2 ulas bawang putih', hint: 'Hiris nipis (separuh bawang besar masuk di akhir).' },
+          { text: '1 papan petai (pilihan)', hint: 'Ambil isinya dan belah dua.' },
+          { text: '1 sudu besar gula, 1/2 sudu kecil garam & 1 sudu besar air asam jawa', hint: 'Untuk rasa sambal yang seimbang.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Panaskan 4 sudu besar minyak. Tumis bawang putih dan separuh bawang besar hingga layu. Masukkan cili kisar dan masak hingga pecah minyak.',
+            cue: 'Tanda siap: Warna sambal jadi merah gelap dan minyak timbul di permukaan.',
+            timerSec: 360
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan air asam jawa, gula, dan garam. Kacau rata hingga rasa pedas, masam, dan manis seimbang.',
+            cue: 'Tambah 2 sudu besar air jika sambal terlalu kering.'
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan udang, petai (jika guna), dan baki bawang besar. Kacau rata sehingga udang masak dan bawang layu, lalu tutup api.',
+            cue: 'Tanda siap: Udang bertukar warna oren kemerahan.',
+            timerSec: 180
+          }
+        ],
+        tip: 'Gula perang atau gula Melaka sedikit boleh menggantikan gula putih untuk warna sambal yang lebih cantik.'
+      },
+      {
+        id: 'bayam-masak-air',
+        name: 'Sayur Bayam Masak Air (Tumis Air)',
+        category: 'Sayur',
+        level: 'Sangat Mudah',
+        time: '10 minit',
+        servings: '2 orang',
+        desc: 'Sayur berkuah jernih wajib ada di meja makan tengah hari kampung, sangat sedap dimakan dengan ikan goreng dan sambal.',
+        ingredients: [
+          { text: '1 ikat sayur bayam', hint: 'Petik daun dan batang lembut, basuh bersih.' },
+          { text: '2 ulas bawang merah & 2 ulas bawang putih', hint: 'Hiris nipis.' },
+          { text: '1 sudu besar ikan bilis', hint: 'Basuh bersih untuk beri rasa manis semula jadi pada kuah.' },
+          { text: '2 cawan air & 1/2 sudu kecil garam', hint: 'Untuk kuah.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan 2 cawan air, bawang merah, bawang putih, dan ikan bilis ke dalam periuk. Masak hingga mendidih.',
+            cue: 'Tanda siap: Air menggelegak dan bau bawang serta ikan bilis naik.',
+            timerSec: 180
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan sayur bayam dan garam. Kacau sekejap sehingga daun bayam layu, kemudian terus tutup api.',
+            cue: 'Tanda siap: Bayam layu tetapi masih hijau segar.',
+            timerSec: 60
+          }
+        ],
+        tip: 'Jangan masak bayam terlalu lama supaya zatnya terjaga dan daunnya tidak terlalu lembik.'
+      },
+      {
+        id: 'sayur-lemak-putih',
+        name: 'Sayur Lemak Putih Kubis & Lobak',
+        category: 'Sayur',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2–3 orang',
+        desc: 'Kuah putih berlemak yang manis dan tidak pedas—sesuai sangat untuk seimbangkan lauk pedas waktu makan tengah hari.',
+        ingredients: [
+          { text: '1/4 biji kubis bulat & 1/2 batang lobak merah', hint: 'Potong kubis sederhana, hiris nipis lobak merah.' },
+          { text: '1 kotak kecil santan (200ml) + 1 cawan air', hint: 'Untuk kuah lemak putih.' },
+          { text: '2 ulas bawang merah, 1 biji cili merah & 1 sudu besar ikan bilis', hint: 'Hiris bawang dan cili merah.' },
+          { text: '1/2 sudu kecil garam', hint: 'Secukup rasa.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan santan, 1 cawan air, bawang merah, ikan bilis, dan lobak merah ke dalam periuk. Masak dengan api kecil sambil dikacau hingga mendidih perlahan.',
+            cue: 'Lobak merah masuk dahulu kerana lebih keras.',
+            timerSec: 240
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan kubis, cili merah, dan garam. Kacau perlahan sehingga kubis sedikit lembut, kemudian tutup api.',
+            cue: 'Tanda siap: Kubis lembut tetapi masih rangup apabila digigit.',
+            timerSec: 120
+          }
+        ],
+        tip: 'Sentiasa kacau perlahan semasa memanaskan santan supaya kuah kekal putih licin dan tidak berketul.'
+      },
+      {
+        id: 'terung-goreng-berlada',
+        name: 'Terung Goreng Berlada Ringkas',
+        category: 'Sayur',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Lauk sampingan kampung yang lembut di dalam dan pedas manis di luar. Sangat sedap dimakan dengan nasi panas.',
+        ingredients: [
+          { text: '2 batang terung panjang', hint: 'Potong serong sederhana tebal.' },
+          { text: '3 sudu besar cili kisar (atau 4 biji cili merah tumbuk)', hint: 'Untuk sambal berlada.' },
+          { text: '3 ulas bawang merah & 2 ulas bawang putih', hint: 'Tumbuk kasar atau hiris nipis.' },
+          { text: '1 sudu besar ikan bilis (pilihan), 1/2 sudu kecil garam & 1 sudu kecil gula', hint: 'Untuk rasa lebih sedap.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 4 sudu besar minyak. Goreng potongan terung sehingga lembut dan sedikit keperangan. Angkat dan ketepikan.',
+            cue: 'Tanda siap: Isi terung lembut apabila ditekan dengan sudip.',
+            timerSec: 240
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Dalam minyak yang sama (tinggalkan 2 sudu besar), tumis bawang, ikan bilis, dan cili kisar hingga pecah minyak.',
+            cue: 'Tanda siap: Sambal berbau harum dan tidak mentah.',
+            timerSec: 240
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan garam dan gula, kemudian masukkan terung goreng. Gaul perlahan supaya sambal menyaluti terung, lalu tutup api.',
+            cue: 'Siap dihidang!',
+            timerSec: 60
+          }
+        ],
+        tip: 'Terung mudah menyerap minyak, jadi goreng dengan api sederhana panas sekejap sahaja supaya tidak terlalu berminyak.'
+      },
+      {
+        id: 'telur-masak-lemak',
+        name: 'Telur Masak Lemak Cili Api',
+        category: 'Telur',
+        level: 'Sangat Mudah',
+        time: '20 minit',
+        servings: '2–3 orang',
+        desc: 'Lauk kampung bajet yang sangat sedap untuk makan tengah hari atau malam—boleh guna telur ayam atau telur itik.',
+        ingredients: [
+          { text: '3 biji telur ayam atau telur itik', hint: 'Pecahkan satu per satu ke dalam mangkuk kecil dahulu.' },
+          { text: '1 kotak kecil santan (200ml) + 1 cawan air', hint: 'Untuk kuah.' },
+          { text: '3–4 biji cili padi, 3 ulas bawang merah & 1/2 sudu kecil serbuk kunyit', hint: 'Tumbuk atau kisar kasar.' },
+          { text: '1 batang serai, 1 keping asam keping & 1/2 sudu kecil garam', hint: 'Ketuk serai.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan santan, 1 cawan air, bahan kisar, serbuk kunyit, serai, dan asam keping ke dalam periuk. Kacau perlahan hingga mendidih kecil.',
+            cue: 'Sentiasa kacau dengan api kecil supaya santan tidak pecah.',
+            timerSec: 300
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan telur satu per satu secara perlahan ke dalam kuah yang mendidih kecil. Biarkan telur mengeras tanpa dikacau dahulu.',
+            cue: 'Penting: Jangan kacau kuah selama 3 minit supaya telur kekal bulat dan tidak hancur!',
+            timerSec: 240
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Apabila telur sudah masak dan mengeras, masukkan garam secukup rasa, kacau perlahan di bahagian tepi, dan tutup api.',
+            cue: 'Tanda siap: Putih telur sudah pejal sepenuhnya.'
+          }
+        ],
+        tip: 'Pecahkan setiap telur ke dalam mangkuk kecil dahulu sebelum dituang perlahan ke dalam periuk supaya kuning telur tidak pecah.'
+      },
+      {
+        id: 'nasi-goreng-kampung',
+        name: 'Nasi Goreng Kampung Ringkas',
+        category: 'Nasi',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Nasi goreng paling popular di Malaysia dengan rasa pedas cili padi, ikan bilis rangup, dan sayur kangkung.',
+        ingredients: [
+          { text: '2 mangkuk nasi sejuk', hint: 'Leraikan ketulan nasi dahulu.' },
+          { text: '3 ulas bawang putih, 3 ulas bawang merah & 4 biji cili padi', hint: 'Tumbuk kasar atau cincang halus.' },
+          { text: '1/2 genggam ikan bilis', hint: 'Basuh bersih dan toskan air.' },
+          { text: '1 biji telur & 1 cekak sayur kangkung', hint: 'Potong kangkung 2 inci.' },
+          { text: '1 sudu besar sos tiram, 1/2 sudu kecil garam & 3 sudu besar minyak', hint: 'Untuk perasa dan menggoreng.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak. Goreng ikan bilis hingga garing, kemudian angkat separuh untuk taburan di akhir.',
+            cue: 'Ikan bilis garing buat nasi goreng lebih rangup.',
+            timerSec: 120
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Dalam kuali yang sama, tumis bahan tumbuk (bawang & cili padi) hingga wangi. Tolak ke tepi, pecahkan telur dan kacau hancur.',
+            cue: 'Tanda siap: Bau wangi bawang dan cili naik.',
+            timerSec: 90
+          },
+          {
+            heat: 'high',
+            heatLabel: 'Api Besar',
+            text: 'Masukkan nasi sejuk, sos tiram, garam, dan kangkung. Kacau goreng dengan cepat hingga nasi berasap dan kangkung layu. Tabur baki ikan bilis garing.',
+            cue: 'Tanda siap: Butir nasi berderai elok dan tidak lembik.',
+            timerSec: 180
+          }
+        ],
+        tip: 'Jika suka, boleh tambah 1/2 inci belacan semasa menumbuk bawang untuk bau nasi goreng kampung yang lebih padu.'
+      },
+      {
+        id: 'nasi-goreng-cina',
+        name: 'Nasi Goreng Cina Ringkas',
+        category: 'Nasi',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Nasi goreng tidak pedas, wangi bawang putih dan lada putih—sesuai untuk semua peringkat umur termasuk kanak-kanak.',
+        ingredients: [
+          { text: '2 mangkuk nasi sejuk', hint: 'Nasi semalam lebih sedap dan tidak melekat.' },
+          { text: '3 ulas bawang putih', hint: 'Cincang halus.' },
+          { text: '2 biji telur ayam & 100g isi ayam atau udang (pilihan)', hint: 'Potong dadu kecil.' },
+          { text: '1/2 cawan sayur campur beku (lobak merah, jagung, kacang pis)', hint: 'Bilas sekejap dengan air paip.' },
+          { text: '1/2 sudu kecil lada putih, 1/2 sudu kecil garam & 1 sudu kecil minyak bijan (pilihan)', hint: 'Lada putih rahsia aroma nasi goreng Cina.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 3 sudu besar minyak. Tumis bawang putih hingga kekuningan dan wangi, kemudian masukkan isi ayam/udang dan masak hingga bertukar warna.',
+            cue: 'Jangan biarkan bawang putih hangus supaya nasi tidak pahit.',
+            timerSec: 120
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Tolak bahan ke tepi kuali, pecahkan telur dan kacau hancur hingga hampir masak. Masukkan sayur campur.',
+            cue: 'Kacau 30 saat sahaja supaya sayur kekal manis.',
+            timerSec: 60
+          },
+          {
+            heat: 'high',
+            heatLabel: 'Api Besar',
+            text: 'Masukkan nasi sejuk, garam, lada putih, dan minyak bijan. Kacau goreng laju hingga semua bahan sekata dan nasi panas berasap.',
+            cue: 'Tanda siap: Nasi berwarna putih kekuningan cantik dan wangi.',
+            timerSec: 180
+          }
+        ],
+        tip: 'Nasi goreng Cina tidak menggunakan kicap supaya warnanya kekal cerah dan bersih.'
+      },
+      {
+        id: 'nasi-goreng-sardin',
+        name: 'Nasi Goreng Sardin',
+        category: 'Nasi',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Menu cepat, jimat, dan sangat sedap menggunakan sardin tin. Tak perlu tambah banyak perasa.',
+        ingredients: [
+          { text: '2 mangkuk nasi sejuk', hint: 'Leraikan ketulan nasi.' },
+          { text: '1 tin kecil ikan sardin dalam sos tomato', hint: 'Hancurkan sedikit isi ikan dengan garpu.' },
+          { text: '1 biji bawang besar, 2 ulas bawang putih & 3 biji cili padi', hint: 'Hiris nipis.' },
+          { text: '1 biji telur & sedikit garam', hint: 'Untuk rasa lebih sedap.' },
+          { text: '2 sudu besar minyak masak', hint: 'Untuk menumis.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak. Tumis bawang putih, bawang besar, dan cili padi hingga layu dan naik bau.',
+            cue: 'Tanda siap: Bawang mula kekuningan.',
+            timerSec: 90
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan ikan sardin bersama sedikit sosnya (jangan terlalu banyak sos supaya nasi tak lembik). Kacau 1 minit, tolak ke tepi, dan goreng telur hancur.',
+            cue: 'Hancurkan sardin secukupnya supaya sekata dengan nasi.',
+            timerSec: 90
+          },
+          {
+            heat: 'high',
+            heatLabel: 'Api Besar',
+            text: 'Masukkan nasi sejuk dan sedikit garam. Kacau goreng rata sehingga nasi kering elok dan berwarna kemerahan.',
+            cue: 'Perah sedikit jus limau kasturi sebelum makan untuk rasa lebih sedap!',
+            timerSec: 180
+          }
+        ],
+        tip: 'Gunakan separuh sahaja kuah tomato sardin supaya nasi goreng kekal berderai dan tidak basah.'
+      },
+      {
+        id: 'nasi-goreng-pattaya',
+        name: 'Nasi Goreng Pattaya Mudah',
+        category: 'Nasi',
+        level: 'Mudah',
+        time: '20 minit',
+        servings: '2 orang',
+        desc: 'Nasi goreng berbalut telur dadar nipis ala kedai makan. Pemula pun boleh balut dengan kemas guna teknik kuali leper.',
+        ingredients: [
+          { text: '2 mangkuk nasi sejuk', hint: 'Leraikan ketulan nasi.' },
+          { text: '2 ulas bawang putih & 100g isi ayam', hint: 'Cincang bawang putih, potong dadu ayam.' },
+          { text: '2 sudu besar sos cili & 1 sudu besar sos tiram', hint: 'Untuk nasi goreng rasa manis pedas.' },
+          { text: '2 biji telur ayam (untuk balutan)', hint: 'Pukul 1 biji telur setiap kali membalut 1 pinggan nasi.' },
+          { text: '3 sudu besar minyak masak & sedikit garam', hint: 'Untuk menggoreng nasi dan telur.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 2 sudu besar minyak. Tumis bawang putih hingga wangi, masukkan isi ayam dan kacau hingga masak. Masukkan sos cili, sos tiram, dan nasi sejuk. Kacau rata, angkat dan ketepikan.',
+            cue: 'Nasi goreng sudah siap untuk dibalut.',
+            timerSec: 240
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Sapukan 1 sudu kecil minyak pada kuali leper (non-stick lebih mudah). Tuang 1 biji telur yang dipukul dan lenggangkan kuali supaya telur menjadi nipis dan bulat besar.',
+            cue: 'Guna api kecil supaya telur tidak cepat hangus.',
+            timerSec: 60
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Apabila permukaan telur hampir kering, letakkan separuh nasi goreng di tengah telur. Lipat keempat-empat tepi telur menutupi nasi, kemudian terbalikkan terus ke atas pinggan.',
+            cue: 'Hias dengan sos cili di atas telur dadar!'
+          }
+        ],
+        tip: 'Cara paling senang untuk terbalikkan ke pinggan: Tutup nasi berbalut telur dalam kuali dengan pinggan, kemudian terbalikkan kuali secara perlahan.'
+      },
+      {
+        id: 'mi-goreng-mamak',
+        name: 'Mi Goreng Mamak Ringkas',
+        category: 'Mi & Bihun',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Mi goreng berperisa kicap dan sos cili dengan telur serta sayur sawi—cepat siap untuk makan malam.',
+        ingredients: [
+          { text: '1/2 pek mi kuning (250g)', hint: 'Bilas sekejap dengan air paip dan toskan supaya hilang bau kapur.' },
+          { text: '3 ulas bawang putih & 1/2 biji bawang besar', hint: 'Cincang atau hiris nipis.' },
+          { text: '2 sudu besar sos cili, 2 sudu besar kicap manis & 1 sudu besar sos tiram', hint: 'Campuran sos asas mi goreng.' },
+          { text: '1 biji telur & 100g isi ayam / kek ikan (fish cake)', hint: 'Potong kecil.' },
+          { text: '1 cekak sayur sawi & segenggam taugeh (pilihan)', hint: 'Basuh bersih dan potong.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 3 sudu besar minyak. Tumis bawang putih dan bawang besar hingga wangi. Masukkan isi ayam/fish cake dan kacau hingga masak.',
+            cue: 'Tanda siap: Bawang layu dan ayam bertukar putih.',
+            timerSec: 120
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan sos cili, kicap manis, sos tiram, dan 3 sudu besar air. Kacau sebati, kemudian pecahkan telur dan kacau hancur.',
+            cue: 'Air sedikit bantu kuah menyaluti mi dengan sekata.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan mi kuning dan sawi. Gaul rata sehingga mi berwarna perang sekata dan panas. Masukkan taugeh, kacau 30 saat dan tutup api.',
+            cue: 'Sedap dimakan dengan perahan limau nipis!',
+            timerSec: 180
+          }
+        ],
+        tip: 'Sentiasa bilas mi kuning dengan air biasa dan toskan sebelum dimasak supaya mi tidak rasa pahit atau berbau kapur.'
+      },
+      {
+        id: 'mi-goreng-basah',
+        name: 'Mi Goreng Basah Ringkas',
+        category: 'Mi & Bihun',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Mi goreng berkuah pekat dan lembut yang sangat sedap dimakan panas-panas waktu malam atau hari hujan.',
+        ingredients: [
+          { text: '1/2 pek mi kuning (250g)', hint: 'Bilas dengan air dan toskan.' },
+          { text: '3 ulas bawang putih & 2 sudu besar cili kisar (pilihan)', hint: 'Cincang bawang putih.' },
+          { text: '3 sudu besar kicap manis, 2 sudu besar sos tiram & 2 sudu besar sos cili', hint: 'Asas kuah basah yang sedap.' },
+          { text: '1 cawan air & 1 biji telur', hint: 'Air untuk jadikan mi berkuah basah.' },
+          { text: '100g ayam/udang & 1 cekak sayur sawi', hint: 'Potong kecil.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 3 sudu besar minyak. Tumis bawang putih (dan cili kisar jika guna) hingga naik bau. Masukkan ayam atau udang dan kacau hingga hampir masak.',
+            cue: 'Tanda siap: Bahan tumis berbau harum.',
+            timerSec: 150
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Masukkan kicap manis, sos tiram, sos cili, dan 1 cawan air. Biarkan kuah mendidih, kemudian pecahkan telur dan kacau perlahan supaya kuah menjadi pekat.',
+            cue: 'Telur membantu memekatkan kuah secara semula jadi.',
+            timerSec: 90
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan mi kuning dan sayur sawi. Gaul rata selama 2 minit hingga sawi layu, kemudian terus tutup api semasa kuah masih berair sedikit.',
+            cue: 'Jangan tunggu kuah kering kerana mi akan terus menyerap kuah selepas ditutup api.',
+            timerSec: 120
+          }
+        ],
+        tip: 'Hidangkan segera selepas dimasak supaya mi kekal basah, lembut, dan tidak kembang.'
+      },
+      {
+        id: 'bihun-goreng-putih',
+        name: 'Bihun Goreng Putih (Singapore)',
+        category: 'Mi & Bihun',
+        level: 'Sangat Mudah',
+        time: '20 minit',
+        servings: '2–3 orang',
+        desc: 'Bihun goreng tidak pedas yang sangat wangi dengan lada hitam, bawang putih, dan sayur lobak merah.',
+        ingredients: [
+          { text: '1/2 pek bihun (200g)', hint: 'Rendam dalam air biasa selama 15 minit hingga lembut, kemudian toskan.' },
+          { text: '4 ulas bawang putih & 3 ulas bawang merah', hint: 'Tumbuk atau cincang halus.' },
+          { text: '1 sudu kecil serbuk lada hitam & 1 sudu besar sos tiram', hint: 'Memberi rasa sedap tanpa guna kicap.' },
+          { text: '100g isi ayam / udang & 1 biji telur', hint: 'Potong kecil.' },
+          { text: '1/2 batang lobak merah (hiris nipis) & 1 cekak sawi / kubis', hint: 'Untuk warna dan kerangupan.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 3 sudu besar minyak. Tumis bawang putih dan bawang merah hingga wangi. Masukkan isi ayam/udang dan kacau hingga masak.',
+            cue: 'Tanda siap: Bawang kekuningan dan berbau harum.',
+            timerSec: 120
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Tolak bahan ke tepi, pecahkan telur dan kacau hancur. Masukkan lobak merah, sos tiram, lada hitam, 1/2 sudu kecil garam, dan 1/3 cawan air.',
+            cue: 'Air sedikit bantu bihun lembut sekata dan tidak putus.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan bihun yang telah ditoskan dan sayur sawi/kubis. Gaul rata menggunakan 2 sudip (atau sepit) sehingga bihun lembut dan tidak bergumpal.',
+            cue: 'Tanda siap: Bihun lembut, kering elok, dan berbau wangi lada hitam.',
+            timerSec: 240
+          }
+        ],
+        tip: 'Rendam bihun dengan air suhu bilik sahaja (bukan air mendidih) supaya bihun tidak lembik dan tidak hancur semasa digoreng.'
+      },
+      {
+        id: 'bihun-goreng-merah',
+        name: 'Bihun Goreng Merah (Cili Kisar)',
+        category: 'Mi & Bihun',
+        level: 'Mudah',
+        time: '20 minit',
+        servings: '2–3 orang',
+        desc: 'Bihun goreng klasik warna merah pedas manis yang selalu jadi kegemaran untuk sarapan atau makan malam.',
+        ingredients: [
+          { text: '1/2 pek bihun (200g)', hint: 'Rendam dalam air biasa 15 minit dan toskan.' },
+          { text: '3 sudu besar cili kisar, 3 ulas bawang putih & 3 ulas bawang merah', hint: 'Hiris atau kisar bawang.' },
+          { text: '2 sudu besar sos cili, 2 sudu besar kicap manis & 1 sudu besar sos tiram', hint: 'Untuk rasa seimbang pedas manis.' },
+          { text: '100g isi ayam / kek ikan & 1 biji telur', hint: 'Potong kecil.' },
+          { text: '1 cekak sawi & segenggam taugeh', hint: 'Basuh bersih.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Panaskan 3 sudu besar minyak. Tumis bawang hingga layu, kemudian masukkan cili kisar dan masak hingga pecah minyak.',
+            cue: 'Tanda siap: Cili bertukar merah gelap dan tidak berbau mentah.',
+            timerSec: 240
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan isi ayam/kek ikan, sos cili, kicap manis, sos tiram, dan 1/2 cawan air. Kacau rata, pecahkan telur dan kacau hancur.',
+            cue: 'Pastikan ayam sudah masak sebelum masuk bihun.',
+            timerSec: 120
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Masukkan bihun, sawi, dan sedikit garam jika perlu. Gaul rata hingga bihun lembut dan menyerap sos. Masukkan taugeh, kacau 30 saat dan tutup api.',
+            cue: 'Tanda siap: Semua bihun bersalut warna merah keperangan sekata.',
+            timerSec: 240
+          }
+        ],
+        tip: 'Jika bihun masih terasa keras semasa digoreng, renjiskan 2–3 sudu besar air dan teruskan menggaul hingga lembut.'
+      },
+      {
+        id: 'kuey-teow-goreng',
+        name: 'Kuey Teow Goreng Ringkas',
+        category: 'Mi & Bihun',
+        level: 'Sangat Mudah',
+        time: '12 minit',
+        servings: '2 orang',
+        desc: 'Menu goreng paling pantas siap! Hanya guna kicap, telur, udang atau kerang/ayam, dan taugeh.',
+        ingredients: [
+          { text: '1/2 pek kuey teow (250g)', hint: 'Leraikan helai kuey teow dengan tangan, bilas cepat dan toskan.' },
+          { text: '3 ulas bawang putih & 2 sudu besar cili kisar (pilihan)', hint: 'Cincang bawang putih.' },
+          { text: '3 sudu besar kicap manis, 1 sudu besar kicap masin (atau sos tiram) & 1 sudu besar sos cili', hint: 'Gaul sekali dalam mangkuk kecil supaya senang dituang.' },
+          { text: '1 biji telur & 100g udang / isi ayam', hint: 'Bersihkan udang atau potong kecil ayam.' },
+          { text: 'Segenggam taugeh & sedikit daun kucai / sawi', hint: 'Potong 2 inci.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 3 sudu besar minyak. Tumis bawang putih (dan cili kisar jika guna) hingga wangi. Masukkan udang/ayam dan masak hingga bertukar warna.',
+            cue: 'Tanda siap: Udang bertukar oren kemerahan.',
+            timerSec: 120
+          },
+          {
+            heat: 'high',
+            heatLabel: 'Api Besar',
+            text: 'Masukkan kuey teow dan tuang campuran sos kicap. Kacau goreng cepat selama 1 minit supaya kuey teow tidak melekat.',
+            cue: 'Guna api besar sekejap untuk bau wangi ala kedai.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Tolak kuey teow ke tepi, pecahkan telur, biarkan 15 saat lalu kacau bersama kuey teow. Masukkan taugeh dan daun kucai, gaul 30 saat dan terus tutup api.',
+            cue: 'Tanda siap: Kuey teow berkilat dan taugeh masih rangup.',
+            timerSec: 60
+          }
+        ],
+        tip: 'Jangan kacau kuey teow terlalu kasar atau terlalu lama nanti helai kuey teow mudah hancur.'
+      },
+      {
+        id: 'maggi-goreng-ringkas',
+        name: 'Maggi Goreng Ringkas',
+        category: 'Mi & Bihun',
+        level: 'Sangat Mudah',
+        time: '12 minit',
+        servings: '2 orang',
+        desc: 'Menu penyelamat malam hari yang pasti disukai ramai—guna mi segera perisa kari bersama telur dan sayur sawi.',
+        ingredients: [
+          { text: '2 bungkus mi segera (perisa kari)', hint: 'Celur dalam air panas 1–2 minit hingga separuh lembut sahaja, kemudian toskan. Simpan perencahnya!' },
+          { text: '2 ulas bawang putih & 1/2 biji bawang besar', hint: 'Hiris nipis.' },
+          { text: '1 sudu besar sos cili & 1 sudu besar kicap manis', hint: 'Buat rasa lebih sedap macam kedai mamak.' },
+          { text: '1–2 biji telur ayam', hint: 'Boleh gaul dalam mi atau goreng telur mata di atas.' },
+          { text: '1 cekak sayur sawi & 2 sudu besar minyak masak', hint: 'Potong sawi 2 inci.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Celur mi segera dalam air mendidih selama 1–2 minit sahaja (jangan sampai kembang), kemudian angkat dan toskan airnya.',
+            cue: 'Mi yang separuh lembut tidak akan lembik bila digoreng nanti.',
+            timerSec: 90
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak dalam kuali. Tumis bawang putih dan bawang besar hingga wangi. Masukkan perencah kari (guna 1 1/2 paket dahulu supaya tak terlalu masin), sos cili, kicap manis, dan 3 sudu besar air.',
+            cue: 'Kacau hingga menjadi pes pekat berbau wangi.',
+            timerSec: 60
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Pecahkan telur dan kacau hancur. Masukkan mi yang ditoskan dan sayur sawi. Gaul rata selama 2 minit hingga sekata, kemudian tutup api.',
+            cue: 'Siap dihidang panas-panas dengan limau nipis!',
+            timerSec: 120
+          }
+        ],
+        tip: 'Rahsia Maggi Goreng sedap dan tidak kembang: Celur mi separuh masak sahaja sebelum digoreng dalam kuali.'
+      }
+    ];
+
+    const GLOSSARY = [
+      {
+        term: 'Tumis',
+        desc: 'Memasak bahan seperti bawang atau cili dalam sedikit minyak panas sambil dikacau supaya wangi dan masak sebelum masukkan bahan lain.'
+      },
+      {
+        term: 'Naik Bau',
+        desc: 'Keadaan semasa menumis apabila bau wangi bawang atau rempah sudah mula terhidu kuat. Ini tanda bahan tumis sudah sedia untuk langkah seterusnya.'
+      },
+      {
+        term: 'Pecah Minyak',
+        desc: 'Semasa masak sambal atau kari, minyak akan terpisah dan timbul di permukaan kuah. Ini tanda cili sudah betul-betul masak dan tidak rasa pedas mentah.'
+      },
+      {
+        term: 'Api Kecil',
+        desc: 'Nyalaan api paling rendah. Sesuai untuk menumis cili, mereneh kuah kicap, atau mengelakkan makanan cepat hangus.'
+      },
+      {
+        term: 'Api Sederhana',
+        desc: 'Nyalaan api pertengahan. Ini tahap api paling selamat dan paling kerap digunakan untuk menggoreng ayam, ikan, telur, dan sayur.'
+      },
+      {
+        term: 'Api Besar',
+        desc: 'Nyalaan api paling kuat. Hanya guna sekejap sahaja, contohnya untuk menggoreng nasi goreng di akhir masakan atau mendidihkan air.'
+      },
+      {
+        term: 'Reneh (Simmer)',
+        desc: 'Memasak kuah dengan api kecil sehingga ia berbuih perlahan-lahan (tidak menggelegak kuat) supaya daging empuk dan kuah pekat.'
+      },
+      {
+        term: 'Gaul Sebati',
+        desc: 'Mengacau semua bahan sehingga bercampur rata, tiada bahagian yang berketul atau tidak terkena perasa.'
+      }
+    ];
+
+    // State
+    let activeTab = 'recipes';
+    let selectedCategory = 'Semua';
+    let searchQuery = '';
+    let activeTimers = {};
+    let currentRecipeId = null;
+    let selectedServings = 2;
+
+    const SERVING_OPTIONS = [1, 2, 4, 8];
+
+    function getBaseServings(r) {
+      const m = r.servings.match(/\d+/);
+      if (!m) return 2;
+      const n = parseInt(m[0], 10);
+      return n === 1 ? 2 : n;
+    }
+
+    function formatQty(val) {
+      if (val <= 0) return '0';
+      const whole = Math.floor(val);
+      const frac = val - whole;
+      const fracs = [
+        [0, ''],
+        [0.25, '1/4'],
+        [1/3, '1/3'],
+        [0.5, '1/2'],
+        [2/3, '2/3'],
+        [0.75, '3/4'],
+        [1, '']
+      ];
+      let best = fracs[0];
+      let minDiff = Math.abs(frac - fracs[0][0]);
+      for (const f of fracs) {
+        const d = Math.abs(frac - f[0]);
+        if (d < minDiff) {
+          minDiff = d;
+          best = f;
+        }
+      }
+      if (minDiff <= 0.08) {
+        if (best[0] === 1) return String(whole + 1);
+        if (whole === 0 && best[1]) return best[1];
+        if (whole > 0 && best[1]) return `${whole} ${best[1]}`;
+        return String(whole);
+      }
+      return Number(val.toFixed(1)).toString();
+    }
+
+    function parseNum(str) {
+      if (str.includes('/')) {
+        const [a, b] = str.split('/').map(Number);
+        return b ? a / b : Number(str);
+      }
+      return Number(str);
+    }
+
+    function scaleQuantityText(text, ratio) {
+      if (Math.abs(ratio - 1) < 0.01) return text;
+      const numPart = '[0-9]+' + '/' + '[0-9]+|[0-9]+(?:\\.[0-9]+)?';
+      const unitPattern = '(?:g\\b|ml\\b|biji|ketul|ekor|ulas|batang|helai|keping|ikat|genggam|mangkuk|cawan|sudu|pek|tin|kotak|kiub|tangkai|papan|inci\\s+(?:halia|belacan|kunyit))';
+      const re = new RegExp(`(${numPart})(?:[–-](${numPart}))?(\\s*${unitPattern})`, 'gi');
+      return text.replace(re, (match, n1, n2, unit) => {
+        const v1 = parseNum(n1) * ratio;
+        if (n2) {
+          const v2 = parseNum(n2) * ratio;
+          return `${formatQty(v1)}–${formatQty(v2)}${unit}`;
+        }
+        return `${formatQty(v1)}${unit}`;
+      });
+    }
+
+    function getTimerMultiplier(servings) {
+      if (servings <= 1) return 0.85;
+      if (servings <= 2) return 1;
+      if (servings <= 4) return 1.15;
+      return 1.3;
+    }
+
+    function scaleTimerSec(sec, servings) {
+      const mult = getTimerMultiplier(servings);
+      const raw = sec * mult;
+      return Math.max(30, Math.round(raw / 15) * 15);
+    }
+
+    function scaleTotalTime(timeStr, servings) {
+      const m = timeStr.match(/\d+/);
+      if (!m) return timeStr;
+      const base = parseInt(m[0], 10);
+      const mult = getTimerMultiplier(servings);
+      const scaled = Math.max(5, Math.round((base * mult) / 5) * 5);
+      return `${scaled} minit`;
+    }
+
+    function getServingMethodNote(servings) {
+      if (servings === 1) {
+        return '<strong>Panduan Hidangan 1 Orang:</strong> Guna kuali atau periuk kecil supaya minyak dan kuah tidak membazir. Masa memasak sedikit lebih cepat — perhatikan lauk supaya tidak terlalu garing.';
+      }
+      if (servings === 2) {
+        return '<strong>Panduan Hidangan 2 Orang (Standard):</strong> Guna kuali atau periuk bersaiz sederhana dan ikut langkah serta pemasa seperti yang dicadangkan.';
+      }
+      if (servings === 4) {
+        return '<strong>Panduan Hidangan 4 Orang:</strong> Guna kuali atau periuk lebih besar. Jika menggoreng ayam, ikan, atau telur, goreng dalam 2 pusingan (batch) supaya semua bahan masak sekata dan tidak melekat.';
+      }
+      return '<strong>Panduan Hidangan 8 Orang (Ramai):</strong> Wajib guna periuk atau kuali besar. Goreng bahan mentah secara berperingkat (2–3 pusingan), tambah sedikit masa menumis dan mereneh, serta rasa garam/perasa sedikit demi sedikit di akhir masakan.';
+    }
+
+    // Elements
+    const viewRecipes = document.getElementById('view-recipes');
+    const viewDetail = document.getElementById('view-detail');
+    const viewGlossary = document.getElementById('view-glossary');
+    const recipeGrid = document.getElementById('recipe-grid');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const categoryPills = document.getElementById('category-pills');
+    const resetFilterBtn = document.getElementById('reset-filter-btn');
+    const glossaryGrid = document.getElementById('glossary-grid');
+    const navTabs = document.querySelectorAll('.nav-tab');
+
+    function clearAllTimers() {
+      Object.values(activeTimers).forEach(t => clearInterval(t.interval));
+      activeTimers = {};
+    }
+
+    function playDoneBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 660;
+        gain.gain.value = 0.12;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function switchTab(tab) {
+      clearAllTimers();
+      activeTab = tab;
+      navTabs.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      viewDetail.classList.add('hidden');
+      viewRecipes.classList.toggle('hidden', tab !== 'recipes');
+      viewGlossary.classList.toggle('hidden', tab !== 'glossary');
+    }
+
+    navTabs.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function renderRecipes() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = RECIPES.filter(r => {
+        const matchCat = selectedCategory === 'Semua' || r.category === selectedCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const inName = r.name.toLowerCase().includes(q);
+        const inDesc = r.desc.toLowerCase().includes(q);
+        const inIng = r.ingredients.some(i => i.text.toLowerCase().includes(q));
+        return inName || inDesc || inIng;
+      });
+
+      recipeGrid.innerHTML = '';
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(r => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'recipe-card';
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="badge badge-cat">${r.category}</span>
+            <span class="badge badge-level">${r.level}</span>
+          </div>
+          <h3 class="card-title">${r.name}</h3>
+          <p class="card-desc">${r.desc}</p>
+          <div class="card-meta">
+            <span>⏱ ${r.time}</span>
+            <span>🍽 ${r.servings}</span>
+            <span>🧂 ${r.ingredients.length} bahan</span>
+          </div>
+        `;
+        card.addEventListener('click', () => openRecipe(r.id));
+        recipeGrid.appendChild(card);
+      });
+    }
+
+    function openRecipe(id, keepServings = false) {
+      clearAllTimers();
+      const r = RECIPES.find(item => item.id === id);
+      if (!r) return;
+
+      currentRecipeId = id;
+      if (!keepServings) {
+        selectedServings = 2;
+      }
+
+      const baseServings = getBaseServings(r);
+      const ratio = selectedServings / baseServings;
+      const adjustedTime = scaleTotalTime(r.time, selectedServings);
+
+      viewRecipes.classList.add('hidden');
+      viewGlossary.classList.add('hidden');
+      viewDetail.classList.remove('hidden');
+      if (!keepServings) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const servingPillsHtml = SERVING_OPTIONS.map(n => `
+        <button type="button" class="pill ${selectedServings === n ? 'active' : ''}" data-servings="${n}">${n} orang</button>
+      `).join('');
+
+      const ingHtml = r.ingredients.map((ing, idx) => `
+        <label class="ing-item" id="ing-${idx}">
+          <input type="checkbox" data-ing="${idx}">
+          <span class="ing-text">
+            <strong>${scaleQuantityText(ing.text, ratio)}</strong>
+            ${ing.hint ? `<span class="ing-hint">${ing.hint}</span>` : ''}
+          </span>
+        </label>
+      `).join('');
+
+      const stepsHtml = r.steps.map((st, idx) => {
+        const heatClass = st.heat === 'low' ? 'heat-low' : st.heat === 'high' ? 'heat-high' : 'heat-med';
+        const scaledSec = st.timerSec ? scaleTimerSec(st.timerSec, selectedServings) : null;
+        const timerHtml = scaledSec ? `
+          <div class="timer-bar" data-step="${idx}" data-default="${scaledSec}">
+            <span class="timer-display" id="timer-disp-${idx}">${formatTime(scaledSec)}</span>
+            <button type="button" class="btn btn-primary btn-sm timer-toggle" data-step="${idx}">Mula Pemasa</button>
+            <button type="button" class="btn btn-secondary btn-sm timer-reset" data-step="${idx}">Set Semula</button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="step-card" id="step-card-${idx}">
+            <div class="step-header">
+              <span class="step-num">Langkah ${idx + 1}</span>
+              <span class="heat-badge ${heatClass}">${st.heatLabel}</span>
+            </div>
+            <p class="step-text">${scaleQuantityText(st.text, ratio)}</p>
+            ${st.cue ? `<p class="step-cue">💡 ${st.cue}</p>` : ''}
+            ${timerHtml}
+          </div>
+        `;
+      }).join('');
+
+      viewDetail.innerHTML = `
+        <div class="detail-back">
+          <button type="button" class="btn btn-secondary" id="back-to-list">← Kembali ke Senarai Lauk</button>
+        </div>
+
+        <div class="detail-header">
+          <div class="card-top" style="justify-content: flex-start;">
+            <span class="badge badge-cat">${r.category}</span>
+            <span class="badge badge-level">${r.level}</span>
+          </div>
+          <h2>${r.name}</h2>
+          <p>${r.desc}</p>
+          <div class="detail-stats">
+            <span class="stat-chip">⏱ Anggaran Masa: ${adjustedTime}</span>
+            <span class="stat-chip">🍽 Hidangan: ${selectedServings} orang</span>
+            <span class="stat-chip">🧂 ${r.ingredients.length} Bahan Asas</span>
+          </div>
+          <div class="serving-bar">
+            <span class="serving-label">Pilih Jumlah Hidangan:</span>
+            <div class="serving-pills" role="group" aria-label="Pilih jumlah hidangan">
+              ${servingPillsHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-layout">
+          <div class="panel">
+            <h3>Senarai Bahan (${selectedServings} orang)</h3>
+            <p class="panel-note">Sukatan bahan dilaraskan secara automatik. Tandakan bahan yang sudah siap disediakan sebelum buka api.</p>
+            <div class="ing-list">${ingHtml}</div>
+          </div>
+
+          <div class="panel">
+            <h3>Langkah Memasak</h3>
+            <p class="panel-note">Ikut urutan satu per satu. Guna pemasa jika perlu.</p>
+            <div class="serving-note">${getServingMethodNote(selectedServings)}</div>
+            <div class="steps-list">${stepsHtml}</div>
+            <div class="tip-box">
+              <h4>Tip Pemula</h4>
+              <p>${r.tip}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('back-to-list').addEventListener('click', () => {
+        clearAllTimers();
+        viewDetail.classList.add('hidden');
+        viewRecipes.classList.remove('hidden');
+      });
+
+      viewDetail.querySelectorAll('.serving-pills .pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextServings = parseInt(btn.dataset.servings, 10);
+          if (nextServings && nextServings !== selectedServings) {
+            selectedServings = nextServings;
+            openRecipe(currentRecipeId, true);
+          }
+        });
+      });
+
+      viewDetail.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const idx = e.target.dataset.ing;
+          document.getElementById(`ing-${idx}`).classList.toggle('checked', e.target.checked);
+        });
+      });
+
+      viewDetail.querySelectorAll('.timer-toggle').forEach(btn => {
+        btn.addEventListener('click', () => toggleTimer(btn.dataset.step));
+      });
+
+      viewDetail.querySelectorAll('.timer-reset').forEach(btn => {
+        btn.addEventListener('click', () => resetTimer(btn.dataset.step));
+      });
+    }
+
+    function toggleTimer(stepIdx) {
+      const bar = viewDetail.querySelector(`.timer-bar[data-step="${stepIdx}"]`);
+      const disp = document.getElementById(`timer-disp-${stepIdx}`);
+      const btn = bar.querySelector('.timer-toggle');
+      const card = document.getElementById(`step-card-${stepIdx}`);
+      const defaultSec = parseInt(bar.dataset.default, 10);
+
+      if (activeTimers[stepIdx] && activeTimers[stepIdx].running) {
+        clearInterval(activeTimers[stepIdx].interval);
+        activeTimers[stepIdx].running = false;
+        btn.textContent = 'Sambung';
+        return;
+      }
+
+      if (!activeTimers[stepIdx] || activeTimers[stepIdx].remaining <= 0) {
+        activeTimers[stepIdx] = { remaining: defaultSec, running: false, interval: null };
+        card.classList.remove('timer-done');
+      }
+
+      activeTimers[stepIdx].running = true;
+      btn.textContent = 'Jeda';
+
+      activeTimers[stepIdx].interval = setInterval(() => {
+        activeTimers[stepIdx].remaining -= 1;
+        disp.textContent = formatTime(activeTimers[stepIdx].remaining);
+
+        if (activeTimers[stepIdx].remaining <= 0) {
+          clearInterval(activeTimers[stepIdx].interval);
+          activeTimers[stepIdx].running = false;
+          btn.textContent = 'Tamat!';
+          card.classList.add('timer-done');
+          playDoneBeep();
+        }
+      }, 1000);
+    }
+
+    function resetTimer(stepIdx) {
+      const bar = viewDetail.querySelector(`.timer-bar[data-step="${stepIdx}"]`);
+      const disp = document.getElementById(`timer-disp-${stepIdx}`);
+      const btn = bar.querySelector('.timer-toggle');
+      const card = document.getElementById(`step-card-${stepIdx}`);
+      const defaultSec = parseInt(bar.dataset.default, 10);
+
+      if (activeTimers[stepIdx]) {
+        clearInterval(activeTimers[stepIdx].interval);
+        delete activeTimers[stepIdx];
+      }
+      disp.textContent = formatTime(defaultSec);
+      btn.textContent = 'Mula Pemasa';
+      card.classList.remove('timer-done');
+    }
+
+    function renderGlossary() {
+      glossaryGrid.innerHTML = GLOSSARY.map(g => `
+        <article class="glossary-card">
+          <h3>${g.term}</h3>
+          <p>${g.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    // Filter & Search Events
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderRecipes();
+    });
+
+    categoryPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      selectedCategory = btn.dataset.cat;
+      categoryPills.querySelectorAll('.pill').forEach(p => {
+        p.classList.toggle('active', p === btn);
+      });
+      renderRecipes();
+    });
+
+    resetFilterBtn.addEventListener('click', () => {
+      searchQuery = '';
+      selectedCategory = 'Semua';
+      searchInput.value = '';
+      categoryPills.querySelectorAll('.pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.cat === 'Semua');
+      });
+      renderRecipes();
+    });
+
+    // Init
+    renderRecipes();
+    renderGlossary();
+  </script>
+</body>
+</html>
