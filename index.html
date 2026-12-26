@@ -14,31 +14,31 @@
   <title>Periuk Noob — Panduan Lauk Harian untuk Pemula</title>
   <style>
     :root {
-      --bg: #f8f5f0;
-      --bg-accent: #f1ebe2;
+      --bg: #f7f6f3;
+      --bg-accent: #f0ede7;
       --surface: #ffffff;
-      --surface-soft: #f6f1ea;
-      --border: #e5ddd2;
-      --border-strong: #d6c9b8;
+      --surface-soft: #f4f2ee;
+      --border: #e7e3dc;
+      --border-strong: #d5cfc5;
       --ink: #1c1917;
-      --muted: #645d56;
+      --muted: #6b655e;
       --brand: #d95d16;
       --brand-hover: #b84a0d;
-      --brand-soft: #fff2e8;
+      --brand-soft: #fff3eb;
       --brand-ink: #ffffff;
-      --dark: #1f1a17;
+      --dark: #181512;
       --herb: #15803d;
-      --herb-soft: #ecfdf3;
+      --herb-soft: #eefbf3;
       --heat-low: #1d4ed8;
       --heat-low-bg: #eff6ff;
       --heat-med: #b45309;
       --heat-med-bg: #fffbeb;
       --heat-high: #b91c1c;
       --heat-high-bg: #fef2f2;
-      --radius: 18px;
-      --radius-sm: 12px;
-      --shadow: 0 4px 16px rgba(28, 25, 23, 0.05), 0 1px 3px rgba(28, 25, 23, 0.04);
-      --shadow-hover: 0 14px 28px rgba(28, 25, 23, 0.10), 0 4px 10px rgba(217, 93, 22, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(24, 21, 18, 0.04), 0 1px 2px rgba(24, 21, 18, 0.03);
+      --shadow-hover: 0 8px 20px rgba(24, 21, 18, 0.07);
       --space-1: 4px;
       --space-2: 8px;
       --space-3: 12px;
@@ -55,10 +55,7 @@
       margin: 0;
       font-family: var(--font);
       color: var(--ink);
-      background:
-        radial-gradient(circle at top right, rgba(217, 93, 22, 0.06), transparent 42%),
-        radial-gradient(circle at bottom left, rgba(21, 128, 61, 0.05), transparent 40%),
-        var(--bg);
+      background: var(--bg);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
@@ -68,7 +65,7 @@
 
     /* Header */
     .topbar {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -78,9 +75,9 @@
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: var(--space-3) var(--space-5);
+      padding: 10px var(--space-5);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -95,70 +92,72 @@
     }
 
     .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ea6a1f 0%, #b84a0d 100%);
-      color: var(--brand-ink);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 22px;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(217, 93, 22, 0.28);
+    }
+
+    .brand-icon svg {
+      width: 40px;
+      height: 40px;
     }
 
     .brand-title-row {
       display: flex;
       align-items: center;
-      gap: var(--space-2);
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--dark);
+      line-height: 1.2;
     }
 
     .built-by {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      color: var(--brand);
-      background: var(--brand-soft);
-      border: 1px solid rgba(217, 93, 22, 0.2);
-      padding: 2px 8px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
       border-radius: 999px;
-      letter-spacing: 0.01em;
     }
 
     .brand-sub {
-      margin: 2px 0 0;
-      font-size: 13px;
+      margin: 1px 0 0;
+      font-size: 12px;
       color: var(--muted);
     }
 
     .nav-tabs {
       display: flex;
-      gap: 4px;
+      gap: 2px;
       background: var(--surface-soft);
-      padding: 5px;
-      border-radius: 14px;
+      padding: 3px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
 
     .nav-tab {
       font: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 8px 18px;
+      padding: 7px 14px;
       border: none;
-      border-radius: 10px;
+      border-radius: 9px;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .nav-tab:hover {
@@ -167,8 +166,23 @@
 
     .nav-tab.active {
       background: var(--surface);
-      color: var(--brand);
-      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.08);
+      color: var(--dark);
+      box-shadow: 0 1px 4px rgba(24, 21, 18, 0.08);
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px var(--space-4);
+      }
+      .nav-tabs {
+        width: 100%;
+      }
+      .nav-tab {
+        flex: 1;
+        text-align: center;
+        padding: 7px 8px;
+        font-size: 13px;
+      }
     }
 
     .nav-tab:focus-visible,
@@ -182,140 +196,135 @@
     /* Main Container */
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: var(--space-6) var(--space-5) var(--space-8);
+      padding: var(--space-5) var(--space-5) var(--space-8);
       flex: 1;
     }
 
-    /* Intro Banner */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #29211d 0%, #3d2a20 55%, #6b3416 100%);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: var(--space-8) var(--space-6);
-      margin-bottom: var(--space-6);
-      box-shadow: 0 12px 30px rgba(41, 33, 29, 0.16);
+    @media (max-width: 640px) {
+      .container {
+        padding: var(--space-4) var(--space-4) var(--space-8);
+      }
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 168, 102, 0.28) 0%, transparent 70%);
-      pointer-events: none;
+    /* Intro Banner (Glossary & Shopping List) */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5) var(--space-6);
+      margin-bottom: var(--space-5);
+      box-shadow: var(--shadow);
     }
 
     .hero h2 {
-      position: relative;
-      margin: 0 0 var(--space-2);
-      font-size: clamp(22px, 3vw, 30px);
+      margin: 0 0 4px;
+      font-size: 22px;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.25;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--dark);
     }
 
     .hero p {
-      position: relative;
       margin: 0;
-      color: rgba(255, 255, 255, 0.84);
+      color: var(--muted);
       max-width: 66ch;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     /* Controls */
     .controls {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: var(--space-4);
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
-      margin-bottom: var(--space-6);
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
     }
 
     .search-wrap {
       position: relative;
+      flex: 1;
     }
 
     .search-icon {
       position: absolute;
-      left: 16px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
       pointer-events: none;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .search-input {
       width: 100%;
       font: inherit;
-      font-size: 15px;
-      padding: 13px 16px 13px 44px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--bg);
+      font-size: 14.5px;
+      padding: 11px 14px 11px 40px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
       color: var(--ink);
-      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: var(--shadow);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .search-input:focus {
-      background: var(--surface);
       border-color: var(--brand);
-      box-shadow: 0 0 0 4px rgba(217, 93, 22, 0.10);
+      box-shadow: 0 0 0 3px rgba(217, 93, 22, 0.10);
     }
 
+    /* Single-row horizontal scrollable category pills */
     .filter-pills {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      display: none;
     }
 
     .pill {
       font: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.16s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
     }
 
     .pill:hover {
-      border-color: var(--brand);
-      color: var(--brand);
-      background: var(--brand-soft);
+      border-color: var(--border-strong);
+      color: var(--ink);
     }
 
     .pill.active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: var(--brand-ink);
-      box-shadow: 0 4px 10px rgba(217, 93, 22, 0.25);
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #ffffff;
     }
 
     /* Recipe Grid */
     .recipe-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: var(--space-5);
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-4);
     }
 
     .recipe-card {
-      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -323,36 +332,19 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
+      gap: 10px;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       text-align: left;
       width: 100%;
       font: inherit;
       color: inherit;
-      overflow: hidden;
-    }
-
-    .recipe-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #ea6a1f, #f59e0b);
-      opacity: 0;
-      transition: opacity 0.2s ease;
     }
 
     .recipe-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
       border-color: var(--border-strong);
-    }
-
-    .recipe-card:hover::before {
-      opacity: 1;
     }
 
     .card-top {
@@ -365,12 +357,10 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
       border-radius: 999px;
-      letter-spacing: 0.01em;
     }
 
     .badge-cat {
@@ -379,13 +369,13 @@
     }
 
     .badge-level {
-      background: var(--herb-soft);
-      color: var(--herb);
+      background: var(--surface-soft);
+      color: var(--muted);
     }
 
     .card-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 16.5px;
       font-weight: 750;
       line-height: 1.3;
       color: var(--dark);
@@ -393,18 +383,22 @@
 
     .card-desc {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
       flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-meta {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-3);
-      padding-top: var(--space-3);
+      padding-top: 10px;
       border-top: 1px solid var(--surface-soft);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--muted);
     }
@@ -414,13 +408,13 @@
       text-align: center;
       padding: var(--space-8) var(--space-5);
       background: var(--surface);
-      border: 1.5px dashed var(--border-strong);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
     }
 
     .empty-state h3 {
       margin: 0 0 var(--space-2);
-      font-size: 18px;
+      font-size: 17px;
     }
 
     .empty-state p {
@@ -432,28 +426,26 @@
     /* Buttons */
     .btn {
       font: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 10px 18px;
+      padding: 9px 15px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-2);
-      transition: all 0.16s ease;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
 
     .btn-primary {
       background: var(--brand);
       color: var(--brand-ink);
-      box-shadow: 0 2px 8px rgba(217, 93, 22, 0.22);
     }
 
     .btn-primary:hover {
       background: var(--brand-hover);
-      transform: translateY(-1px);
     }
 
     .btn-secondary {
@@ -468,7 +460,7 @@
     }
 
     .btn-sm {
-      padding: 7px 13px;
+      padding: 7px 12px;
       font-size: 13px;
     }
 
@@ -480,16 +472,15 @@
     .detail-header {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: var(--radius);
       padding: var(--space-6);
-      margin-bottom: var(--space-6);
+      margin-bottom: var(--space-5);
       box-shadow: var(--shadow);
-      border-top: 4px solid var(--brand);
     }
 
     .detail-header h2 {
       margin: var(--space-3) 0 var(--space-2);
-      font-size: clamp(24px, 3vw, 32px);
+      font-size: clamp(22px, 3vw, 28px);
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: -0.02em;
@@ -499,8 +490,8 @@
     .detail-header p {
       margin: 0 0 var(--space-4);
       color: var(--muted);
-      font-size: 15px;
-      max-width: 70ch;
+      font-size: 14.5px;
+      max-width: 68ch;
     }
 
     .detail-stats {
@@ -511,10 +502,9 @@
 
     .stat-chip {
       background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--ink);
     }
@@ -522,17 +512,17 @@
     .detail-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: var(--space-6);
+      gap: var(--space-5);
     }
 
     @media (min-width: 860px) {
       .detail-layout {
-        grid-template-columns: 360px 1fr;
+        grid-template-columns: 340px 1fr;
         align-items: start;
       }
       .detail-layout > .panel:first-child {
         position: sticky;
-        top: 86px;
+        top: 76px;
       }
     }
 
@@ -540,23 +530,19 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: var(--space-6);
+      padding: var(--space-5);
       box-shadow: var(--shadow);
     }
 
     .panel h3 {
-      margin: 0 0 var(--space-3);
-      font-size: 19px;
+      margin: 0 0 var(--space-2);
+      font-size: 17px;
       font-weight: 750;
       color: var(--dark);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
     }
 
     .panel-note {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
       margin: 0 0 var(--space-4);
     }
@@ -568,14 +554,14 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: var(--space-2);
+      gap: 6px;
     }
 
     .ing-item {
       display: flex;
       align-items: flex-start;
       gap: var(--space-3);
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg);
@@ -585,18 +571,17 @@
 
     .ing-item:hover {
       background: var(--surface-soft);
-      border-color: var(--border-strong);
     }
 
     .ing-item.checked {
       background: var(--herb-soft);
-      border-color: rgba(21, 128, 61, 0.25);
+      border-color: rgba(21, 128, 61, 0.22);
     }
 
     .ing-item input[type="checkbox"] {
       margin-top: 3px;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       accent-color: var(--herb);
       flex-shrink: 0;
       cursor: pointer;
@@ -613,7 +598,7 @@
 
     .ing-hint {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -622,21 +607,19 @@
     .steps-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
 
     .step-card {
       border: 1px solid var(--border);
-      border-left: 4px solid var(--brand);
       border-radius: var(--radius-sm);
-      padding: var(--space-4) var(--space-5);
+      padding: var(--space-4);
       background: var(--bg);
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .step-card.timer-done {
       border-color: var(--herb);
-      border-left-color: var(--herb);
       background: var(--herb-soft);
     }
 
@@ -646,21 +629,21 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-2);
-      margin-bottom: var(--space-2);
+      margin-bottom: 6px;
     }
 
     .step-num {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--brand);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .heat-badge {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -670,13 +653,13 @@
 
     .step-text {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--ink);
     }
 
     .step-cue {
-      margin: var(--space-2) 0 0;
-      font-size: 13.5px;
+      margin: 6px 0 0;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -691,9 +674,9 @@
     .timer-display {
       font-variant-numeric: tabular-nums;
       font-weight: 800;
-      font-size: 15px;
-      padding: 6px 14px;
-      border-radius: 10px;
+      font-size: 14px;
+      padding: 5px 12px;
+      border-radius: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--dark);
@@ -701,23 +684,23 @@
 
     /* Beginner Tip Box */
     .tip-box {
-      margin-top: var(--space-5);
-      background: linear-gradient(135deg, #fff6ee 0%, #fffaf5 100%);
-      border: 1px solid #f2cfb4;
+      margin-top: var(--space-4);
+      background: var(--brand-soft);
+      border: 1px solid #f4d5be;
       border-radius: var(--radius-sm);
-      padding: var(--space-4) var(--space-5);
+      padding: var(--space-4);
     }
 
     .tip-box h4 {
-      margin: 0 0 var(--space-1);
-      font-size: 14px;
+      margin: 0 0 4px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--brand);
     }
 
     .tip-box p {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ink);
     }
 
@@ -733,7 +716,7 @@
     }
 
     .serving-label {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--dark);
     }
@@ -741,16 +724,16 @@
     .serving-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: 6px;
     }
 
     .serving-note {
       margin-bottom: var(--space-4);
-      padding: var(--space-3) var(--space-4);
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       background: var(--heat-low-bg);
-      border: 1px solid #bfdbfe;
-      font-size: 13.5px;
+      border: 1px solid #dbeafe;
+      font-size: 13px;
       color: var(--ink);
     }
 
@@ -761,7 +744,7 @@
     /* Glossary View */
     .glossary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: var(--space-4);
     }
 
@@ -771,26 +754,19 @@
       border-radius: var(--radius);
       padding: var(--space-5);
       box-shadow: var(--shadow);
-      border-top: 3px solid var(--brand);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .glossary-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
     }
 
     .glossary-card h3 {
-      margin: 0 0 var(--space-2);
-      font-size: 17px;
+      margin: 0 0 6px;
+      font-size: 16px;
       font-weight: 750;
-      color: var(--brand);
+      color: var(--dark);
     }
 
     .glossary-card p {
       margin: 0;
-      font-size: 14px;
-      color: var(--ink);
+      font-size: 13.5px;
+      color: var(--muted);
     }
 
     /* Quick Tools (Randomizer & Fridge Filter) */
@@ -801,53 +777,52 @@
     }
 
     .suggest-box {
-      background: linear-gradient(135deg, #29211d 0%, #4a2d1e 100%);
+      background: var(--dark);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: var(--space-5);
-      margin-bottom: var(--space-6);
-      box-shadow: 0 10px 24px rgba(41, 33, 29, 0.16);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-5);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
 
     .suggest-kicker {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #fcd34d;
-      margin: 0 0 4px;
+      margin: 0 0 2px;
     }
 
     .suggest-title {
-      margin: 0 0 4px;
-      font-size: 20px;
+      margin: 0 0 2px;
+      font-size: 18px;
       font-weight: 800;
       color: #ffffff;
     }
 
     .suggest-sub {
       margin: 0;
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .suggest-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: 6px;
     }
 
     .fridge-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: var(--space-4) var(--space-5);
-      margin-bottom: var(--space-6);
+      padding: var(--space-4);
+      margin-bottom: var(--space-5);
       box-shadow: var(--shadow);
     }
 
@@ -862,22 +837,22 @@
 
     .fridge-header h3 {
       margin: 0;
-      font-size: 15px;
-      font-weight: 750;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--dark);
     }
 
     .fridge-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: 6px;
     }
 
     .fridge-chip {
       font: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -905,33 +880,31 @@
     }
 
     .fav-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: 1px solid transparent;
       border-radius: 999px;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       display: grid;
       place-items: center;
       cursor: pointer;
       font-size: 15px;
       line-height: 1;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease;
       padding: 0;
       flex-shrink: 0;
     }
 
     .fav-btn:hover {
-      transform: scale(1.08);
-      border-color: #f43f5e;
+      transform: scale(1.1);
       background: #fff1f2;
     }
 
     .fav-btn.active {
       background: #fff1f2;
-      border-color: #fda4af;
     }
 
-    /* Detail Action Bar (Wake Lock, Favorite, Shopping List) */
+    /* Detail Action Bar */
     .detail-actions {
       margin-top: var(--space-4);
       display: flex;
@@ -952,13 +925,13 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-3);
-      margin-bottom: var(--space-4);
+      margin-bottom: var(--space-3);
     }
 
     .shop-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-2);
+      gap: 6px;
     }
 
     .shop-item {
@@ -966,16 +939,15 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-3);
-      padding: 12px 14px;
+      padding: 11px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      box-shadow: var(--shadow);
     }
 
     .shop-item.checked {
       background: var(--herb-soft);
-      border-color: rgba(21, 128, 61, 0.25);
+      border-color: rgba(21, 128, 61, 0.22);
     }
 
     .shop-item-left {
@@ -988,8 +960,8 @@
 
     .shop-item-left input[type="checkbox"] {
       margin-top: 3px;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       accent-color: var(--herb);
       cursor: pointer;
     }
@@ -1009,7 +981,7 @@
       background: transparent;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       font: inherit;
       font-size: 12px;
       color: var(--muted);
@@ -1025,10 +997,10 @@
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.7);
+      background: var(--surface);
       padding: var(--space-4) var(--space-5);
       text-align: center;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
@@ -1141,10 +1113,6 @@
 
     <!-- TAB 2: SHOPPING LIST -->
     <section id="view-shopping" class="hidden">
-      <div class="hero">
-        <h2>Senarai Beli-Belah</h2>
-        <p>Bahan-bahan yang anda tambah daripada resepi akan terkumpul di sini. Tandakan barang yang sudah masuk troli.</p>
-      </div>
       <div class="shop-toolbar">
         <span class="serving-label" id="shop-status">Senarai bahan anda</span>
         <button type="button" class="btn btn-secondary btn-sm" id="clear-shop-btn">Kosongkan Senarai</button>
@@ -1159,10 +1127,6 @@
 
     <!-- TAB 3: GLOSSARY -->
     <section id="view-glossary" class="hidden">
-      <div class="hero">
-        <h2>Kamus Asas Dapur</h2>
-        <p>Istilah memasak yang selalu buat pemula keliru, diterangkan dalam bahasa yang paling mudah difahami.</p>
-      </div>
       <div class="glossary-grid" id="glossary-grid"></div>
     </section>
   </main>
