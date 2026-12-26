@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ms">
+<html lang="ms" translate="no" class="notranslate">
 <head>
   <meta charset="utf-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2e211b">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -792,6 +793,235 @@
       color: var(--ink);
     }
 
+    /* Quick Tools (Randomizer & Fridge Filter) */
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .suggest-box {
+      background: linear-gradient(135deg, #29211d 0%, #4a2d1e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      margin-bottom: var(--space-6);
+      box-shadow: 0 10px 24px rgba(41, 33, 29, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .suggest-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fcd34d;
+      margin: 0 0 4px;
+    }
+
+    .suggest-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .suggest-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .suggest-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .fridge-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-6);
+      box-shadow: var(--shadow);
+    }
+
+    .fridge-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .fridge-header h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--dark);
+    }
+
+    .fridge-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .fridge-chip {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .fridge-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .fridge-chip.active {
+      background: var(--herb);
+      border-color: var(--herb);
+      color: #ffffff;
+    }
+
+    /* Favorite Button */
+    .card-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fav-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.08);
+      border-color: #f43f5e;
+      background: #fff1f2;
+    }
+
+    .fav-btn.active {
+      background: #fff1f2;
+      border-color: #fda4af;
+    }
+
+    /* Detail Action Bar (Wake Lock, Favorite, Shopping List) */
+    .detail-actions {
+      margin-top: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .btn-wake.active {
+      background: var(--herb);
+      color: #ffffff;
+      border-color: var(--herb);
+    }
+
+    /* Shopping List View */
+    .shop-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .shop-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+    }
+
+    .shop-item.checked {
+      background: var(--herb-soft);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    .shop-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .shop-item-left input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--herb);
+      cursor: pointer;
+    }
+
+    .shop-item.checked .shop-item-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .shop-item-source {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .shop-del-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .shop-del-btn:hover {
+      border-color: #ef4444;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border);
@@ -847,6 +1077,7 @@
       </div>
       <nav class="nav-tabs" aria-label="Navigasi Utama">
         <button type="button" class="nav-tab active" data-tab="recipes">Resepi Harian</button>
+        <button type="button" class="nav-tab" data-tab="shopping">Senarai Beli</button>
         <button type="button" class="nav-tab" data-tab="glossary">Kamus Asas Dapur</button>
       </nav>
     </div>
@@ -866,8 +1097,13 @@
             aria-label="Cari resepi atau bahan"
           >
         </div>
+        <div class="quick-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="random-menu-btn">🎲 Masak Apa Hari Ini?</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle-fridge-btn">🧊 Apa Ada Dalam Peti Ais?</button>
+        </div>
         <div class="filter-pills" id="category-pills" role="group" aria-label="Tapis mengikut kategori">
           <button type="button" class="pill active" data-cat="Semua">Semua</button>
+          <button type="button" class="pill" data-cat="Kegemaran">❤️ Kegemaran</button>
           <button type="button" class="pill" data-cat="Ayam">Ayam</button>
           <button type="button" class="pill" data-cat="Telur">Telur</button>
           <button type="button" class="pill" data-cat="Ikan">Ikan</button>
@@ -876,7 +1112,19 @@
           <button type="button" class="pill" data-cat="Sayur">Sayur</button>
           <button type="button" class="pill" data-cat="Nasi">Nasi</button>
           <button type="button" class="pill" data-cat="Mi & Bihun">Mi & Bihun</button>
+          <button type="button" class="pill" data-cat="Sambal">Sambal</button>
+          <button type="button" class="pill" data-cat="Sarapan">Sarapan</button>
         </div>
+      </div>
+
+      <div id="suggest-box" class="suggest-box hidden" aria-live="polite"></div>
+
+      <div id="fridge-box" class="fridge-box hidden">
+        <div class="fridge-header">
+          <h3>Pilih bahan yang ada di dapur / peti ais:</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="clear-fridge-btn">Kosongkan Pilihan</button>
+        </div>
+        <div class="fridge-chips" id="fridge-chips"></div>
       </div>
 
       <div id="recipe-grid" class="recipe-grid"></div>
@@ -891,7 +1139,25 @@
     <!-- RECIPE DETAIL VIEW -->
     <section id="view-detail" class="hidden" aria-live="polite"></section>
 
-    <!-- TAB 2: GLOSSARY -->
+    <!-- TAB 2: SHOPPING LIST -->
+    <section id="view-shopping" class="hidden">
+      <div class="hero">
+        <h2>Senarai Beli-Belah</h2>
+        <p>Bahan-bahan yang anda tambah daripada resepi akan terkumpul di sini. Tandakan barang yang sudah masuk troli.</p>
+      </div>
+      <div class="shop-toolbar">
+        <span class="serving-label" id="shop-status">Senarai bahan anda</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="clear-shop-btn">Kosongkan Senarai</button>
+      </div>
+      <div id="shop-list" class="shop-list"></div>
+      <div id="shop-empty" class="empty-state hidden">
+        <h3>Senarai beli-belah masih kosong</h3>
+        <p>Buka mana-mana resepi dan tekan butang "Tambah ke Senarai Beli" untuk mengumpul bahan yang perlu dibeli.</p>
+        <button type="button" class="btn btn-primary" id="go-recipes-btn">Lihat Resepi Harian</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: GLOSSARY -->
     <section id="view-glossary" class="hidden">
       <div class="hero">
         <h2>Kamus Asas Dapur</h2>
@@ -2484,6 +2750,218 @@
           }
         ],
         tip: 'Rahsia Maggi Goreng sedap dan tidak kembang: Celur mi separuh masak sahaja sebelum digoreng dalam kuali.'
+      },
+      {
+        id: 'sambal-belacan-kampung',
+        name: 'Sambal Belacan Kampung',
+        category: 'Sambal',
+        level: 'Sangat Mudah',
+        time: '10 minit',
+        servings: '2–4 orang',
+        desc: 'Pelengkap wajib untuk lauk kampung, ikan goreng, dan ulam. Boleh guna lesung batu atau pengisar.',
+        ingredients: [
+          { text: '4 biji cili merah & 5 biji cili padi', hint: 'Kurangkan cili padi jika tidak tahan pedas.' },
+          { text: '1 inci belacan', hint: 'Bakar sekejap atas api atau sangai dalam kuali kering hingga wangi.' },
+          { text: '2 biji limau kasturi', hint: 'Perah jusnya, boleh masukkan sedikit kulit limau untuk aroma.' },
+          { text: '1/2 sudu kecil garam & 1 sudu kecil gula', hint: 'Seimbangkan rasa pedas, masin, masam, dan manis.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Sangai atau bakar belacan selama 1 minit di atas kuali kering (tanpa minyak) sehingga berbau harum.',
+            cue: 'Belacan yang dibakar buat sambal lebih sedap dan tahan lama.',
+            timerSec: 60
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Tumbuk cili merah, cili padi, belacan bakar, garam, dan gula hingga lumat (atau kisar kasar bersama 2 sudu besar air masak).',
+            cue: 'Tanda siap: Cili hancur sekata dan sebati dengan belacan.'
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Perah jus limau kasturi ke dalam sambal, kacau rata, dan rasa. Tambah gula atau garam jika perlu.',
+            cue: 'Siap dihidang bersama ulam timun dan ikan goreng!'
+          }
+        ],
+        tip: 'Simpan baki sambal belacan dalam bekas bertutup di dalam peti ais—ia boleh tahan sehingga 4–5 hari.'
+      },
+      {
+        id: 'sambal-kicap-pedas',
+        name: 'Sambal Kicap Pedas',
+        category: 'Sambal',
+        level: 'Sangat Mudah',
+        time: '5 minit',
+        servings: '2–4 orang',
+        desc: 'Sambal paling cepat siap! Sangat sedap dimakan dengan sup ayam, ikan goreng, bihun sup, atau pisang goreng.',
+        ingredients: [
+          { text: '6–8 biji cili padi', hint: 'Buang tangkai dan basuh bersih.' },
+          { text: '2 ulas bawang putih', hint: 'Kupas kulit (boleh goreng sekejap jika mahu kurang bau mentah).' },
+          { text: '5 sudu besar kicap manis', hint: 'Guna kicap manis pekat kegemaran anda.' },
+          { text: '1 biji limau kasturi', hint: 'Perah jusnya untuk rasa segar.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Tumbuk atau kisar cili padi bersama bawang putih sehingga lumat.',
+            cue: 'Jika tiada pengisar, boleh hiris halus-halus sahaja.'
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Masukkan bahan tumbuk ke dalam mangkuk kecil, tuang kicap manis, dan perah jus limau kasturi. Kacau sebati.',
+            cue: 'Siap dalam 5 minit sahaja!'
+          }
+        ],
+        tip: 'Untuk rasa lebih padu ala Johor, goreng cili padi dan bawang putih dengan 1 sudu kecil minyak selama 30 saat sebelum ditumbuk.'
+      },
+      {
+        id: 'sambal-gesek-cili-padi',
+        name: 'Sambal Gesek Cili Padi',
+        category: 'Sambal',
+        level: 'Sangat Mudah',
+        time: '10 minit',
+        servings: '2 orang',
+        desc: 'Sambal pedas ringkas dengan ikan bilis goreng dan perahan limau—cukup makan dengan nasi panas dan telur mata.',
+        ingredients: [
+          { text: '8–10 biji cili padi hijau/merah', hint: 'Basuh bersih dan buang tangkai.' },
+          { text: '1/2 genggam ikan bilis', hint: 'Goreng garing dahulu.' },
+          { text: '3 ulas bawang merah', hint: 'Goreng sekejap hingga layu.' },
+          { text: '1 biji limau kasturi & secubit garam', hint: 'Perah jus limau di akhir.' }
+        ],
+        steps: [
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan 2 sudu besar minyak. Goreng ikan bilis hingga garing, angkat. Kemudian goreng bawang merah dan cili padi selama 1 minit (tutup kuali sedikit supaya cili tidak meletup).',
+            cue: 'Menggoreng cili sekejap hilangkan bau pijar mentah.',
+            timerSec: 90
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Tumbuk kasar (gesek) cili padi, bawang merah, dan ikan bilis goreng bersama secubit garam. Perah jus limau kasturi dan gaul rata.',
+            cue: 'Siap dihidang panas-panas!'
+          }
+        ],
+        tip: 'Kelar sedikit atau patahkan cili padi sebelum menggoreng supaya cili tidak meletup dalam kuali.'
+      },
+      {
+        id: 'lempeng-tepung-ringkas',
+        name: 'Lempeng Tepung Ringkas',
+        category: 'Sarapan',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2 orang',
+        desc: 'Sarapan klasik Malaysia yang sangat mudah dan murah. Sedap dimakan dengan sambal bilis, kuah kari, atau susu pekat.',
+        ingredients: [
+          { text: '1 cawan tepung gandum', hint: 'Ayak atau kacau rata supaya tidak berketul.' },
+          { text: '1 1/4 cawan air biasa', hint: 'Tuang sedikit demi sedikit sambil kacau.' },
+          { text: '1/2 sudu kecil garam & 1 sudu besar minyak masak', hint: 'Minyak dalam adunan buat lempeng tak melekat.' },
+          { text: '1/2 cawan kelapa parut putih (pilihan)', hint: 'Tambah jika mahu jadi Lempeng Kelapa!' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Campurkan tepung gandum, garam, minyak masak, dan air sedikit demi sedikit. Kacau dengan pemukul atau garpu sehingga adunan licin dan tidak berketul.',
+            cue: 'Kepekatan adunan sepatutnya cair sedikit seperti adunan penkek.'
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Panaskan kuali leper (sapu sedikit minyak). Tuang 1 senduk adunan dan lenggangkan kuali supaya nipis bulat. Masak hingga bahagian atas kering dan tepi mula renggang.',
+            cue: 'Tanda siap diterbalikkan: Permukaan atas tidak lagi basah.',
+            timerSec: 90
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Terbalikkan lempeng dan masak sebelah lagi selama 1 minit sehingga keperangan. Angkat dan ulang untuk baki adunan.',
+            cue: 'Siap dihidang panas-panas untuk sarapan!',
+            timerSec: 60
+          }
+        ],
+        tip: 'Gunakan api kecil hingga sederhana rendah supaya lempeng masak sekata tanpa cepat hangus di bawah.'
+      },
+      {
+        id: 'roti-telur-kampung',
+        name: 'Roti Telur (French Toast Kampung)',
+        category: 'Sarapan',
+        level: 'Sangat Mudah',
+        time: '10 minit',
+        servings: '2 orang',
+        desc: 'Sarapan paling pantas untuk pagi hari bekerja. Hanya perlukan roti keping, telur, dan sedikit mentega atau minyak.',
+        ingredients: [
+          { text: '4 keping roti putih', hint: 'Roti biasa atau roti gandum.' },
+          { text: '2 biji telur ayam', hint: 'Pecahkan dalam pinggan leper supaya senang celup roti.' },
+          { text: '1/4 sudu kecil garam & sedikit serbuk lada sulah (pilihan)', hint: 'Atau guna 1 sudu kecil gula jika suka versi manis.' },
+          { text: '1 sudu besar mentega / marjerin atau minyak masak', hint: 'Untuk menggoreng di atas kuali leper.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Pukul telur bersama garam (dan lada sulah) di dalam pinggan leper sehingga sebati.',
+            cue: 'Guna pinggan leper supaya seluruh kepingan roti mudah dicelup.'
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Panaskan sedikit mentega atau minyak dalam kuali. Celup kedua-dua belah roti ke dalam telur dan terus letakkan di atas kuali.',
+            cue: 'Jangan rendam roti terlalu lama nanti roti jadi lembik dan koyak.',
+            timerSec: 90
+          },
+          {
+            heat: 'low',
+            heatLabel: 'Api Kecil',
+            text: 'Apabila bahagian bawah berwarna perang keemasan, terbalikkan dan masak sebelah lagi sehingga masak sekata.',
+            cue: 'Sedap dimakan dengan sos cili atau kaya!',
+            timerSec: 90
+          }
+        ],
+        tip: 'Boleh potong roti secara serong (bentuk segi tiga) selepas masak supaya lebih senang dimakan.'
+      },
+      {
+        id: 'cekodok-bilis-rangup',
+        name: 'Cekodok Bilis Rangup',
+        category: 'Sarapan',
+        level: 'Sangat Mudah',
+        time: '15 minit',
+        servings: '2–3 orang',
+        desc: 'Cucur bilis rangup di luar dan lembut di dalam—sesuai untuk sarapan pagi atau minum petang.',
+        ingredients: [
+          { text: '1 cawan tepung gandum', hint: 'Masukkan dalam mangkuk besar.' },
+          { text: '1/2 genggam ikan bilis & 1/2 biji bawang besar', hint: 'Basuh ikan bilis, potong dadu kecil bawang besar.' },
+          { text: '3/4 cawan air panas suam', hint: 'Air panas suam rahsia cekodok kekal lembut walaupun sudah sejuk.' },
+          { text: '1/2 sudu kecil garam & minyak masak secukupnya', hint: 'Minyak untuk menggoreng tenggelam.' }
+        ],
+        steps: [
+          {
+            heat: 'low',
+            heatLabel: 'Persediaan',
+            text: 'Gaul tepung gandum, ikan bilis, bawang besar, dan garam. Tuang air panas suam sedikit demi sedikit sambil dikacau dengan sudu sehingga jadi adunan pekat (boleh dicedok).',
+            cue: 'Adunan tidak boleh terlalu cair supaya bentuk cekodok cantik bulat.'
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Panaskan minyak secukupnya dalam kuali. Cedok adunan menggunakan sudu (atau hujung jari yang dibasahkan) dan masukkan ke dalam minyak panas.',
+            cue: 'Pastikan minyak betul-betul panas sebelum masukkan adunan.',
+            timerSec: 180
+          },
+          {
+            heat: 'med',
+            heatLabel: 'Api Sederhana',
+            text: 'Goreng sambil dibalik-balikkan sehingga cekodok berwarna perang keemasan dan garing di luar. Angkat dan toskan minyak.',
+            cue: 'Tanda siap: Cekodok terapung ringan dan berwarna keemasan sekata.',
+            timerSec: 120
+          }
+        ],
+        tip: 'Boleh tambah sedikit daun kucai atau hirisan cili merah ke dalam adunan untuk warna dan bau yang lebih wangi.'
       }
     ];
 
@@ -2529,6 +3007,33 @@
     let activeTimers = {};
     let currentRecipeId = null;
     let selectedServings = 2;
+    let selectedFridgeItems = [];
+    let wakeLockSentinel = null;
+
+    const FRIDGE_ITEMS = ['Telur', 'Ayam', 'Ikan', 'Daging', 'Udang', 'Sotong', 'Sardin', 'Bawang', 'Kicap', 'Santan', 'Cili', 'Sayur', 'Nasi', 'Mi', 'Bihun', 'Tepung', 'Roti'];
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function saveStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let favorites = loadStorage('periuknoob_favs', []);
+    let shoppingList = loadStorage('periuknoob_shop', []);
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) { wakeLockSentinel = null; }
+    }
 
     const SERVING_OPTIONS = [1, 2, 4, 8];
 
@@ -2631,6 +3136,7 @@
     // Elements
     const viewRecipes = document.getElementById('view-recipes');
     const viewDetail = document.getElementById('view-detail');
+    const viewShopping = document.getElementById('view-shopping');
     const viewGlossary = document.getElementById('view-glossary');
     const recipeGrid = document.getElementById('recipe-grid');
     const emptyState = document.getElementById('empty-state');
@@ -2639,6 +3145,17 @@
     const resetFilterBtn = document.getElementById('reset-filter-btn');
     const glossaryGrid = document.getElementById('glossary-grid');
     const navTabs = document.querySelectorAll('.nav-tab');
+    const randomMenuBtn = document.getElementById('random-menu-btn');
+    const suggestBox = document.getElementById('suggest-box');
+    const toggleFridgeBtn = document.getElementById('toggle-fridge-btn');
+    const fridgeBox = document.getElementById('fridge-box');
+    const fridgeChips = document.getElementById('fridge-chips');
+    const clearFridgeBtn = document.getElementById('clear-fridge-btn');
+    const shopListEl = document.getElementById('shop-list');
+    const shopEmptyEl = document.getElementById('shop-empty');
+    const shopStatusEl = document.getElementById('shop-status');
+    const clearShopBtn = document.getElementById('clear-shop-btn');
+    const goRecipesBtn = document.getElementById('go-recipes-btn');
 
     function clearAllTimers() {
       Object.values(activeTimers).forEach(t => clearInterval(t.interval));
@@ -2668,32 +3185,70 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
+    function toggleFavorite(id) {
+      const idx = favorites.indexOf(id);
+      if (idx >= 0) {
+        favorites.splice(idx, 1);
+      } else {
+        favorites.push(id);
+      }
+      saveStorage('periuknoob_favs', favorites);
+    }
+
     function switchTab(tab) {
       clearAllTimers();
+      releaseWakeLock();
       activeTab = tab;
       navTabs.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       viewDetail.classList.add('hidden');
       viewRecipes.classList.toggle('hidden', tab !== 'recipes');
+      viewShopping.classList.toggle('hidden', tab !== 'shopping');
       viewGlossary.classList.toggle('hidden', tab !== 'glossary');
+      if (tab === 'shopping') renderShoppingList();
     }
 
     navTabs.forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
+    function recipeMatchesIngredient(r, term) {
+      const t = term.toLowerCase();
+      return (
+        r.name.toLowerCase().includes(t) ||
+        r.category.toLowerCase().includes(t) ||
+        r.ingredients.some(i => i.text.toLowerCase().includes(t))
+      );
+    }
+
     function renderRecipes() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = RECIPES.filter(r => {
-        const matchCat = selectedCategory === 'Semua' || r.category === selectedCategory;
+      let filtered = RECIPES.filter(r => {
+        const matchCat =
+          selectedCategory === 'Semua' ||
+          (selectedCategory === 'Kegemaran' ? favorites.includes(r.id) : r.category === selectedCategory);
         if (!matchCat) return false;
+
+        if (selectedFridgeItems.length > 0) {
+          const anyMatch = selectedFridgeItems.some(item => recipeMatchesIngredient(r, item));
+          if (!anyMatch) return false;
+        }
+
         if (!q) return true;
         const inName = r.name.toLowerCase().includes(q);
         const inDesc = r.desc.toLowerCase().includes(q);
         const inIng = r.ingredients.some(i => i.text.toLowerCase().includes(q));
         return inName || inDesc || inIng;
       });
+
+      if (selectedFridgeItems.length > 0) {
+        filtered = filtered.sort((a, b) => {
+          const ca = selectedFridgeItems.filter(it => recipeMatchesIngredient(a, it)).length;
+          const cb = selectedFridgeItems.filter(it => recipeMatchesIngredient(b, it)).length;
+          return cb - ca;
+        });
+      }
 
       recipeGrid.innerHTML = '';
       if (filtered.length === 0) {
@@ -2703,13 +3258,18 @@
       emptyState.classList.add('hidden');
 
       filtered.forEach(r => {
-        const card = document.createElement('button');
-        card.type = 'button';
+        const isFav = favorites.includes(r.id);
+        const card = document.createElement('div');
         card.className = 'recipe-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
         card.innerHTML = `
           <div class="card-top">
             <span class="badge badge-cat">${r.category}</span>
-            <span class="badge badge-level">${r.level}</span>
+            <div class="card-top-right">
+              <span class="badge badge-level">${r.level}</span>
+              <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-fav="${r.id}" aria-label="Simpan kegemaran">${isFav ? '❤️' : '🤍'}</button>
+            </div>
           </div>
           <h3 class="card-title">${r.name}</h3>
           <p class="card-desc">${r.desc}</p>
@@ -2719,7 +3279,22 @@
             <span>🧂 ${r.ingredients.length} bahan</span>
           </div>
         `;
-        card.addEventListener('click', () => openRecipe(r.id));
+        card.addEventListener('click', (e) => {
+          const favBtn = e.target.closest('.fav-btn');
+          if (favBtn) {
+            e.stopPropagation();
+            toggleFavorite(r.id);
+            renderRecipes();
+            return;
+          }
+          openRecipe(r.id);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openRecipe(r.id);
+          }
+        });
         recipeGrid.appendChild(card);
       });
     }
@@ -2744,11 +3319,15 @@
       const adjustedTime = scaleTotalTime(r.time, selectedServings);
 
       viewRecipes.classList.add('hidden');
+      viewShopping.classList.add('hidden');
       viewGlossary.classList.add('hidden');
       viewDetail.classList.remove('hidden');
       if (!keepServings) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+
+      const isFav = favorites.includes(r.id);
+      const isWakeActive = Boolean(wakeLockSentinel);
 
       const servingPillsHtml = SERVING_OPTIONS.map(n => `
         <button type="button" class="pill ${selectedServings === n ? 'active' : ''}" data-servings="${n}">${n} orang</button>
@@ -2811,6 +3390,11 @@
               ${servingPillsHtml}
             </div>
           </div>
+          <div class="detail-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="detail-fav-btn">${isFav ? '❤️ Disimpan dalam Kegemaran' : '🤍 Simpan Kegemaran'}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="add-shop-btn">🛒 Tambah ke Senarai Beli</button>
+            <button type="button" class="btn btn-secondary btn-sm btn-wake ${isWakeActive ? 'active' : ''}" id="wake-lock-btn">${isWakeActive ? '🔆 Skrin Kekal Hidup: AKTIF' : '🔆 Kekalkan Skrin Hidup'}</button>
+          </div>
         </div>
 
         <div class="detail-layout">
@@ -2835,6 +3419,58 @@
 
       document.getElementById('back-to-list').addEventListener('click', () => {
         closeRecipeDetail(false);
+      });
+
+      const detailFavBtn = document.getElementById('detail-fav-btn');
+      detailFavBtn.addEventListener('click', () => {
+        toggleFavorite(r.id);
+        const nowFav = favorites.includes(r.id);
+        detailFavBtn.textContent = nowFav ? '❤️ Disimpan dalam Kegemaran' : '🤍 Simpan Kegemaran';
+        renderRecipes();
+      });
+
+      const addShopBtn = document.getElementById('add-shop-btn');
+      addShopBtn.addEventListener('click', () => {
+        r.ingredients.forEach(ing => {
+          const scaledName = scaleQuantityText(ing.text, ratio);
+          shoppingList.push({
+            id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            text: scaledName,
+            source: `${r.name} (${selectedServings} orang)`,
+            checked: false
+          });
+        });
+        saveStorage('periuknoob_shop', shoppingList);
+        addShopBtn.textContent = '✓ Ditambah ke Senarai Beli';
+      });
+
+      const wakeBtn = document.getElementById('wake-lock-btn');
+      wakeBtn.addEventListener('click', async () => {
+        if (wakeLockSentinel) {
+          await releaseWakeLock();
+          wakeBtn.classList.remove('active');
+          wakeBtn.textContent = '🔆 Kekalkan Skrin Hidup';
+          return;
+        }
+        try {
+          if ('wakeLock' in navigator) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeBtn.classList.add('active');
+            wakeBtn.textContent = '🔆 Skrin Kekal Hidup: AKTIF';
+            wakeLockSentinel.addEventListener('release', () => {
+              wakeLockSentinel = null;
+              const wb = document.getElementById('wake-lock-btn');
+              if (wb) {
+                wb.classList.remove('active');
+                wb.textContent = '🔆 Kekalkan Skrin Hidup';
+              }
+            });
+          } else {
+            wakeBtn.textContent = '🔆 Tidak disokong pelayar ini';
+          }
+        } catch (e) {
+          wakeBtn.textContent = '🔆 Tidak dapat diaktifkan';
+        }
       });
 
       viewDetail.querySelectorAll('.serving-pills .pill').forEach(btn => {
@@ -2943,16 +3579,117 @@
     resetFilterBtn.addEventListener('click', () => {
       searchQuery = '';
       selectedCategory = 'Semua';
+      selectedFridgeItems = [];
       searchInput.value = '';
       categoryPills.querySelectorAll('.pill').forEach(p => {
         p.classList.toggle('active', p.dataset.cat === 'Semua');
       });
+      renderFridgeChips();
       renderRecipes();
     });
+
+    function suggestRandomMenu() {
+      const mainPool = RECIPES.filter(r => r.category !== 'Sambal');
+      const pick = mainPool[Math.floor(Math.random() * mainPool.length)];
+      if (!pick) return;
+      suggestBox.classList.remove('hidden');
+      suggestBox.innerHTML = `
+        <div>
+          <p class="suggest-kicker">🎲 Cadangan Menu Hari Ini</p>
+          <h3 class="suggest-title">${pick.name}</h3>
+          <p class="suggest-sub">${pick.category} · ⏱ ${pick.time} · ${pick.level}</p>
+        </div>
+        <div class="suggest-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="suggest-open-btn">Buka Resepi</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="suggest-reroll-btn">Tukar Cadangan</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="suggest-close-btn">Tutup</button>
+        </div>
+      `;
+      document.getElementById('suggest-open-btn').addEventListener('click', () => openRecipe(pick.id));
+      document.getElementById('suggest-reroll-btn').addEventListener('click', suggestRandomMenu);
+      document.getElementById('suggest-close-btn').addEventListener('click', () => suggestBox.classList.add('hidden'));
+    }
+
+    randomMenuBtn.addEventListener('click', suggestRandomMenu);
+
+    function renderFridgeChips() {
+      fridgeChips.innerHTML = FRIDGE_ITEMS.map(item => `
+        <button type="button" class="fridge-chip ${selectedFridgeItems.includes(item) ? 'active' : ''}" data-item="${item}">${item}</button>
+      `).join('');
+    }
+
+    fridgeChips.addEventListener('click', (e) => {
+      const btn = e.target.closest('.fridge-chip');
+      if (!btn) return;
+      const item = btn.dataset.item;
+      const idx = selectedFridgeItems.indexOf(item);
+      if (idx >= 0) selectedFridgeItems.splice(idx, 1);
+      else selectedFridgeItems.push(item);
+      renderFridgeChips();
+      renderRecipes();
+    });
+
+    toggleFridgeBtn.addEventListener('click', () => {
+      fridgeBox.classList.toggle('hidden');
+    });
+
+    clearFridgeBtn.addEventListener('click', () => {
+      selectedFridgeItems = [];
+      renderFridgeChips();
+      renderRecipes();
+    });
+
+    function renderShoppingList() {
+      shopListEl.innerHTML = '';
+      if (shoppingList.length === 0) {
+        shopEmptyEl.classList.remove('hidden');
+        shopStatusEl.textContent = 'Tiada bahan dalam senarai';
+        clearShopBtn.classList.add('hidden');
+        return;
+      }
+      shopEmptyEl.classList.add('hidden');
+      clearShopBtn.classList.remove('hidden');
+      shopStatusEl.textContent = 'Tandakan bahan yang sudah dibeli';
+
+      shoppingList.forEach(item => {
+        const row = document.createElement('div');
+        row.className = `shop-item ${item.checked ? 'checked' : ''}`;
+        row.innerHTML = `
+          <label class="shop-item-left">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} data-shop-id="${item.id}">
+            <span>
+              <strong class="shop-item-name">${item.text}</strong>
+              <span class="shop-item-source">${item.source}</span>
+            </span>
+          </label>
+          <button type="button" class="shop-del-btn" data-del-id="${item.id}">Buang</button>
+        `;
+        row.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+          item.checked = e.target.checked;
+          saveStorage('periuknoob_shop', shoppingList);
+          renderShoppingList();
+        });
+        row.querySelector('.shop-del-btn').addEventListener('click', () => {
+          shoppingList = shoppingList.filter(x => x.id !== item.id);
+          saveStorage('periuknoob_shop', shoppingList);
+          renderShoppingList();
+        });
+        shopListEl.appendChild(row);
+      });
+    }
+
+    clearShopBtn.addEventListener('click', () => {
+      shoppingList = [];
+      saveStorage('periuknoob_shop', shoppingList);
+      renderShoppingList();
+    });
+
+    goRecipesBtn.addEventListener('click', () => switchTab('recipes'));
 
     function closeRecipeDetail(fromPopState = false) {
       if (viewDetail.classList.contains('hidden')) return;
       clearAllTimers();
+      releaseWakeLock();
       currentRecipeId = null;
       viewDetail.classList.add('hidden');
       viewRecipes.classList.remove('hidden');
@@ -2999,6 +3736,7 @@
     })();
 
     // Init
+    renderFridgeChips();
     renderRecipes();
     renderGlossary();
 
