@@ -2732,6 +2732,11 @@
       currentRecipeId = id;
       if (!keepServings) {
         selectedServings = 2;
+        try {
+          if (!history.state || history.state.view !== 'detail' || history.state.id !== id) {
+            history.pushState({ view: 'detail', id: id }, '', '#resepi-' + id);
+          }
+        } catch (e) {}
       }
 
       const baseServings = getBaseServings(r);
@@ -2829,9 +2834,7 @@
       `;
 
       document.getElementById('back-to-list').addEventListener('click', () => {
-        clearAllTimers();
-        viewDetail.classList.add('hidden');
-        viewRecipes.classList.remove('hidden');
+        closeRecipeDetail(false);
       });
 
       viewDetail.querySelectorAll('.serving-pills .pill').forEach(btn => {
@@ -2946,6 +2949,54 @@
       });
       renderRecipes();
     });
+
+    function closeRecipeDetail(fromPopState = false) {
+      if (viewDetail.classList.contains('hidden')) return;
+      clearAllTimers();
+      currentRecipeId = null;
+      viewDetail.classList.add('hidden');
+      viewRecipes.classList.remove('hidden');
+      if (!fromPopState) {
+        try {
+          if (history.state && history.state.view === 'detail') {
+            history.back();
+          }
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (!viewDetail.classList.contains('hidden')) {
+        closeRecipeDetail(true);
+      }
+    });
+
+    // Swipe right to go back (iPhone & Android PWA friendly)
+    (function initSwipeBack() {
+      let startX = 0;
+      let startY = 0;
+      let startTime = 0;
+
+      document.addEventListener('touchstart', (e) => {
+        if (viewDetail.classList.contains('hidden')) return;
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (viewDetail.classList.contains('hidden')) return;
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        const elapsed = Date.now() - startTime;
+
+        if (dx > 70 && dx > Math.abs(dy) * 1.5 && elapsed < 600) {
+          closeRecipeDetail(false);
+        }
+      }, { passive: true });
+    })();
 
     // Init
     renderRecipes();
